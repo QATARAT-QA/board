@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>QATARAT - LOGIN</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Outfit:wght@400;600&display=swap">
+<style>
+/* Three bands of a lit sign. PET: forest green, butter cream, hot pink. Coupon: midnight, electric blue, sunset orange. New CD: deep teal, white, yellow. */
+:root{color-scheme:dark;--led:Inter,"Segoe UI",Arial,sans-serif;--h:37.44px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0d0f16;color:#f5f7ff;font:16px/1.4 Outfit,"Segoe UI",sans-serif;overflow:hidden;display:grid;grid-template-rows:auto repeat(3,minmax(0,1fr)) auto;font-variant-numeric:tabular-nums}
+button{font:600 15px/1 Outfit,"Segoe UI",sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#1e2434;color:#f5f7ff;cursor:pointer;white-space:nowrap}
+button:hover{background:#2b3348}button:focus-visible{outline:3px solid #2e8bff;outline-offset:2px}
+button.main{background:#2e8bff;color:#0d0f16}[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:12px 33.6px;background:#0a2116;color:#ffefc2}
+h1{margin:0;font:800 28px/1.1 var(--led)}header small{font-size:13px;color:#c9d6bd}
+.band{display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#pet,.pet{background:#110e42;--ink:#fff;--hot:#bee4f1;--dim:#cdd6ff;--box:#1f1b63}
+#cou,.cou{background:#fff;--ink:#110e42;--hot:#07609c;--dim:#3a3866;--box:#dff1f9}
+#new,.new{background:#07609c;--ink:#fff;--hot:#d4f59a;--dim:#d8eefa;--box:#054a7a}
+.top{display:flex;align-items:center;gap:44.8px;padding:8px 33.6px}
+.tag{flex:none}.tag b{display:block;font-size:18.72px;font-weight:600;color:var(--dim)}
+.tag strong{display:block;letter-spacing:-.02em;font:800 75.6px/1 var(--led);color:var(--ink);white-space:nowrap}
+.meter{flex:1;display:grid;gap:8px;font-size:17.28px;color:var(--ink)}
+.bar{position:relative;display:flex;height:24.48px;border-radius:6px;background:var(--box);overflow:hidden}
+.bar i{display:block;height:100%}.bar u{position:absolute;top:0;bottom:0;width:4px;background:var(--hot)}
+.meter p{margin:0;display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between}
+.lane{background:var(--box);height:calc(var(--h)*1.7);display:flex;align-items:center;overflow:hidden;position:relative}
+.run{display:flex;flex:none;white-space:pre;will-change:transform;font:700 var(--h)/1.2 var(--led);color:var(--ink)}
+.run span{padding-right:1.6em}.run em{font-style:normal;color:var(--hot)}.run s{text-decoration:none;color:var(--dim)}
+footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 33.6px;background:#0d0f16;border-top:1px solid #262d3f}
+#note{flex:1 1 200px;margin:0;font-size:14px;color:#b4bac8}
+#jump{display:none;gap:8px}body.rep #jump{display:flex}body.rep #stage{display:none}#jump button{min-height:38px;border-radius:99px;font:800 16px/1 var(--led)}#jump button[aria-current=true]{background:#ffe04f;color:#0b2a1b}
+.all{background:#0d0f16;--ink:#fff;--hot:#ffe04f;--dim:#d5deee;--box:#1a2233}
+#stage:empty{display:none}#stage{margin:0;padding:6px 16px;border-radius:99px;background:#ffe04f;color:#0b2a1b;font:800 17px/1.2 var(--led)}
+/* The full reports, one page at a time. */
+#rep{display:none;overflow:hidden;color:var(--ink);grid-template-rows:auto minmax(0,1fr) 6px}
+body.rep{grid-template-rows:auto minmax(0,1fr) auto}body.rep .band{display:none!important}body.rep #rep{display:grid}
+#rep hgroup{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;justify-content:space-between;padding:14px 33.6px 10px}
+#rep h2{margin:0;font:800 33.12px/1.1 var(--led);letter-spacing:-.01em}#rep hgroup p{margin:0;color:var(--dim);font-size:15.84px}
+#body{padding:0 33.6px 10px;overflow:hidden}
+#body table{width:100%;border-collapse:collapse;font:600 18px/1.2 var(--led)}
+#body th{font-weight:600;font-size:.8em;color:var(--dim);text-align:right;padding:0 8px 6px;vertical-align:bottom}#body td{white-space:nowrap;text-align:right;padding:0 8px;height:var(--row);border-top:1px solid var(--box)}
+#body th:first-child,#body td:first-child{text-align:left;padding-left:0;width:30%}#body td:first-child{font-weight:700;max-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#body td.v{color:var(--hot);font-weight:700}
+#body tr.sum td{background:var(--box);font-weight:700}#body tr.sum td:first-child{padding-left:8px}
+#body .pc{position:relative;min-width:8.5em}#body .pc i{position:absolute;left:8px;right:4.9em;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:var(--box);overflow:hidden}#body .pc i::before{content:"";display:block;height:100%;width:var(--w);background:var(--hot)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;height:100%;grid-auto-rows:minmax(0,1fr)}
+.cards div{background:var(--box);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden}
+.cards b{font-weight:600;color:var(--dim);font-size:16.56px}.cards strong{font:800 38.88px/1.1 var(--led);color:var(--ink);white-space:nowrap}.cards small{font-size:14.4px;color:var(--dim)}
+#tick{background:var(--box)}#tick i{display:block;height:100%;width:0;background:var(--hot)}
+#body .wide th:first-child,#body .wide td:first-child{width:36%}
+#body .only th:first-child,#body .only td:first-child{width:100%}
+/* The strip: a low window shows only the two moving lines, each with its key number. */
+
+
+body{background:#110e42}header{background:#fff;color:#110e42}header h1{display:flex;align-items:center;gap:14px}header h1 img{height:52px;width:auto}header small{color:#07609c;font-weight:600}footer{background:#0b092e;border-color:#1f1b63}button{background:#1f1b63}button:hover{background:#2e2a80}#stage{background:#bee4f1;color:#110e42}#jump button[aria-current=true]{background:#bee4f1;color:#110e42}.band .lane,.tag strong{color:var(--ink)}
+#brand{background:#fff;color:#110e42}#brand img{height:36px;width:auto}
+
+/* WATER: a wave carries every change, soft waves move at the bottom, bubbles rise as in the logo. */
+body{position:relative}header,footer,#brand{position:relative;z-index:6}
+.tide{position:absolute;z-index:4;pointer-events:none;will-change:transform}.tide svg,.sea svg{display:block;width:100%;height:100%}
+.tide.up{left:0;top:0;width:200%;height:140%}.tide.side{left:0;top:0;width:140%;height:200%}
+#rep,.band .top{position:relative}#rep hgroup,#body,#tick,.top>.tag,.top>.meter{position:relative;z-index:1}
+.sea{position:absolute;left:0;bottom:0;width:200%;height:58px;pointer-events:none;color:#4fb0de;opacity:.3;animation:sea 16s linear infinite}.sea+.sea{height:40px;opacity:.24;animation-duration:10s;animation-direction:reverse}
+#rep .sea{height:96px}#rep .sea+.sea{height:66px}
+@keyframes sea{to{transform:translateX(-50%)}}
+#bubbles{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;overflow:hidden;pointer-events:none}
+#bubbles i{position:absolute;bottom:-70px;border-radius:50%;background:rgba(126,196,228,.16);border:1.5px solid rgba(126,196,228,.4);animation:rise linear infinite}
+#calm,#big{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}#calm{z-index:0}#big{z-index:4}.lane{z-index:1}
+/* Air bubbles: clear in the middle, bright at the rim, a small window of light at the top. */
+#bubbles{z-index:0}#bubbles i{border:0;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.28) 11%,transparent 24%),radial-gradient(circle at 68% 76%,rgba(255,255,255,.34) 0 6%,transparent 22%),radial-gradient(circle,transparent 52%,rgba(150,215,240,.16) 74%,rgba(205,240,252,.62) 95%,rgba(205,240,252,0) 100%);animation-timing-function:cubic-bezier(.3,.1,.7,.9)}
+@keyframes rise{0%{transform:translate(0,0) scale(.72)}20%{transform:translate(12px,-260px) scale(.8,.76)}40%{transform:translate(-8px,-520px) scale(.86,.9)}60%{transform:translate(14px,-780px) scale(.94,.9)}80%{transform:translate(-4px,-1040px) scale(1,1.04)}to{transform:translate(12px,-1300px) scale(1.08)}}
+#by{margin:0;padding:5px 33.6px;background:#fff;color:#07609c;font:600 14px/1.3 Outfit,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:6}
+
+header{box-shadow:inset 0 -4px #07609c}#by{box-shadow:inset 0 3px #07609c;padding-top:8px}
+/* The best 3: gold, silver, bronze, with dark letters on every background. */
+#body tr.best td{background:#ffcf40;color:#110e42;font-weight:800}#body tr.b2 td{background:#d5dee8}#body tr.b3 td{background:#f0b076}#body tr.best td:first-child{padding-left:8px}#body tr.best td.v{color:#110e42}
+#body tr.best .pc i{background:rgba(17,14,66,.22)}#body tr.best .pc i::before{background:#110e42}
+/* Symbols */
+.ico{flex:none;position:relative;z-index:1;display:grid;place-items:center;width:82.8px;height:82.8px;border-radius:50%;background:var(--box);color:var(--hot)}.ico svg{display:block;width:62%;height:62%}.top .ico{margin-right:calc(-1*22.4px)}
+#rep h2 svg{height:1.05em;width:1.05em;margin-right:.4em;vertical-align:-.17em;color:var(--hot)}
+#body tr.best svg{height:1.75em;width:1.4em;margin:-.3em .45em -.3em 0;vertical-align:-.28em}
+
+
+
+html{background:#110e42;overflow:hidden}body{position:absolute;left:0;top:0;width:1120px;height:630px;transform-origin:0 0;cursor:none}
+body.mouse{cursor:auto}footer{display:none}body.mouse footer{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:7}
+body.phone footer{display:flex;position:static}body.phone #upd{display:none}body.low{--h:27px}body.low .tag strong{font-size:38px;line-height:1.05}body.low header{padding-top:6px;padding-bottom:6px}
+body.stop>*:not(#stop){visibility:hidden}#stop{position:absolute;left:0;top:0;width:100%;height:100%;z-index:20;background:#fff;color:#110e42;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;cursor:auto}#stop img{height:64px;width:auto}#stop h2{margin:0;font:800 34px/1.2 Inter,"Segoe UI",sans-serif}#stop p{margin:0;max-width:560px;font-size:20px;line-height:1.45;color:#3a3866}#stop small{font-size:15px;color:#07609c}#stop{overflow:auto}form#stop{gap:9px}form#stop img{height:46px}form#stop h2{font-size:27px}form#stop p{font-size:16px}#stop .row{display:flex;gap:10px}#stop [hidden]{display:none!important}#stop select{font:600 18px/1.2 Inter,sans-serif;padding:11px 12px;border:2px solid #9cc4d9;border-radius:10px;background:#fff;color:#110e42;width:100%}#stop a.go{display:block;background:#07609c;color:#fff;border-radius:10px;padding:15px 24px;font:600 17px/1.2 Outfit,sans-serif;text-decoration:none}#stop label{display:grid;gap:4px;width:86%;max-width:320px;text-align:left;font-size:15px;font-weight:600;color:#3a3866}#stop input{font:600 20px/1.2 Inter,sans-serif;padding:9px 14px;border:2px solid #9cc4d9;border-radius:10px;background:#fff;color:#110e42;width:100%}#stop input:focus{outline:3px solid #bee4f1;border-color:#07609c}#stop .er{min-height:1.4em;color:#b3261e;font-weight:600}#stop button.plain{background:#fff;color:#07609c;border:2px solid #9cc4d9}#stop button:disabled{opacity:.6}#stop button{background:#07609c;color:#fff;min-height:48px;padding:0 28px;font-size:17px}
+#upd{font:600 13px/1.2 Outfit,"Segoe UI",sans-serif;color:#44426f}
+body.phone .top{flex-direction:column;align-items:stretch;justify-content:center;gap:10px}
+body.phone .tag strong{font-size:53.2px}
+body.phone .meter{flex:none}
+body.phone .meter p{display:none}
+body.phone #body .x{display:none}
+body.phone #body th:first-child,body.phone #body td:first-child{width:46%}
+body.phone #body .wide th:first-child,body.phone #body .wide td:first-child{width:72%}
+body.phone #rep h2{font-size:23px}
+body.phone #body .pc{min-width:7.6em}
+body.phone .cards{grid-template-columns:1fr 1fr;gap:8px}
+body.phone .cards div{padding:8px 12px;gap:2px}
+body.phone .cards strong{font-size:23px}
+body.phone .cards b,body.phone .cards small{font-size:14px;line-height:1.2}
+body.phone header h1{font-size:21px}
+body.phone header h1 img{height:38px}
+body.phone .top .ico{position:absolute;right:16px;top:12px;width:52px;height:52px;margin:0}
+body.phone #body .top3 .pc{min-width:3.6em}
+body.phone #body .top3 .pc i{display:none}
+body.phone #body .top3 th:first-child,body.phone #body .top3 td:first-child{width:56%}
+
+body.phone{--h:27px}body.phone header{padding:8px 16px;gap:4px 10px}body.phone .top{gap:5px;padding:6px 16px}body.phone .tag b{font-size:15px;line-height:1.2}body.phone .tag strong{font-size:44px;line-height:1.05}body.phone #upd{display:block}body.phone #note{display:none}body.phone #by{font-size:12px;padding:4px 8px}
+body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer button{flex:auto;min-height:44px;padding:0 6px;font-size:13px}
+</style></head><body>
+<header><h1><img alt="QATARAT" src="data:image/png;base64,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"><span>- REPORT</span></h1><p id="stage"></p><nav id="jump" aria-label="Go to a report"><button data-g="pet">PET</button><button data-g="cou">COUPON</button><button data-g="new">NEW CD</button></nav><small id="upd"></small></header>
+<section id="rep" aria-live="off"><hgroup><h2></h2><p></p></hgroup><div id="body"></div><div id="tick"><i></i></div></section>
+<section class="band" id="pet" aria-label="PET target"><div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M9.6 1.5h4.8v2.6H9.6z"/><path d="M9.8 5h4.4c.2 1.6 2.6 2.6 2.6 5.4V20a2.4 2.4 0 0 1-2.4 2.4H9.6A2.4 2.4 0 0 1 7.2 20v-9.6C7.2 7.600 9.600 6.600 9.800 5z"/><path d="M7.200 12h9.600v5H7.200z" fill="var(--box)"/><path d="M12 12.700c1 1.300 1.500 1.900 1.500 2.500a1.500 1.500 0 0 1-3 0c0-.600.5-1.200 1.500-2.500z"/></svg></span><div class="tag"><b>PET</b><strong>--</strong></div><div class="meter"><div class="bar"></div><p></p></div></div><div class="lane"><div class="run"><span>Reading your PET sheet</span></div></div></section>
+<section class="band" id="cou" aria-label="Coupon sales"><div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M2 6.500A1.500 1.500 0 0 1 3.500 5h17A1.500 1.500 0 0 1 22 6.500V10a2 2 0 0 0 0 4v3.500a1.500 1.500 0 0 1-1.500 1.500h-17A1.500 1.500 0 0 1 2 17.500V14a2 2 0 0 0 0-4z"/><path d="M8 7v2m0 2v2m0 2v2" stroke="var(--box)" stroke-width="1.600"/><path d="M11.500 9.500h7m-7 4.500h5" stroke="var(--box)" stroke-width="1.800"/></svg></span><div class="tag"><b>Coupon</b><strong>--</strong></div><div class="meter"><div class="bar"></div><p></p></div></div><div class="lane"><div class="run"><span>Reading your coupon sheet</span></div></div></section>
+<section class="band" id="new" aria-label="New customers"><div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="9.500" cy="7.500" r="4.500"/><path d="M1.500 21c0-4.700 3.500-7.500 8-7.500s8 2.800 8 7.500z"/><path d="M19 6v7m-3.500-3.500h7" stroke="currentColor" stroke-width="2.600"/></svg></span><div class="tag"><b>New CD</b><strong>--</strong></div><div class="meter"><div class="bar"></div><p></p></div></div><div class="lane"><div class="run"><span>Reading your new CD sheet</span></div></div></section>
+<p id="by">Prepared by: Jerin Shalom - Sales and CS-Supervisor</p>
+<footer>
+<button id="install" class="main" hidden>Install on this laptop</button>
+<button id="play">Pause</button><button id="speed">Speed: normal</button><button id="next">Show reports</button><button id="now">Refresh</button>
+<p id="note" role="status">Connecting to Google Sheets</p>
+</footer>
+<script>
+/* The page asks the board without any Google account, so 2 or more accounts on a phone do not matter. */
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbyWo3lLZhzkIxzAadOKaAYbqNBXZHuygBrYoZobyQCxevxHqeDZ6XTpRXfAP3GvZ5ebqQ/exec";
+  function run(ok, bad) {
+    var o = { withSuccessHandler: function (f) { return run(f, bad); }, withFailureHandler: function (f) { return run(ok, f); } };
+    ["getPart", "ping", "login", "changePin", "logout"].forEach(function (n) { o[n] = function () {
+      fetch(API, { method: "POST", credentials: "omit", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ f: n, a: [].slice.call(arguments) }) })
+        .then(function (r) { return r.json(); }).then(function (b) { if (!("v" in b)) throw new Error("no answer"); return b.v; })
+        .then(function (v) { if (ok) ok(v); }, function (e) { if (bad) bad(e); }); }; });
+    return o; }
+  window.google = { script: { run: run() } };
+})();
+</script>
+<script>
+(() => {
+  if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function(...a) {
+    while (this.firstChild) this.removeChild(this.firstChild);
+    this.append(...a);
+  };
+  let SCALE = 1;
+  let SHIFT = 0;
+  let WIDE = 1120;
+  const VW = () => WIDE;
+  const VH = () => Math.round(window.innerHeight / SCALE);
+  const NOW = () => new Date(Date.now() + SHIFT);
+  const fitTv = () => {
+    const phone = window.innerWidth < 700 && window.innerHeight > window.innerWidth;
+    WIDE = phone ? 400 : 1120;
+    document.body.classList.toggle("phone", phone);
+    document.body.style.width = WIDE + "px";
+    SCALE = window.innerWidth / WIDE;
+    document.body.classList.toggle("low", !phone && VH() < 560);
+    document.body.style.height = VH() + "px";
+    document.body.style.transform = "scale(" + SCALE + ")";
+  };
+  fitTv();
+  addEventListener("resize", fitTv);
+  const upd = (t) => {
+    if (seen) t += ", visits are recorded";
+    document.querySelector("#upd").textContent = document.querySelector("#note").textContent = t;
+  };
+  let hide;
+  const mouse = () => {
+    document.body.classList.add("mouse");
+    clearTimeout(hide);
+    hide = setTimeout(() => document.body.classList.remove("mouse"), 6e3);
+  };
+  for (const e of ["mousemove", "keydown", "touchstart"]) addEventListener(e, mouse);
+  const awake = () => {
+    try {
+      navigator.wakeLock.request("screen").catch(() => {
+      });
+    } catch (e) {
+    }
+  };
+  awake();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) awake();
+  });
+  let seen = false;
+  const device = window.innerWidth < 700 && "ontouchstart" in window ? "MOBILE" : /TV|Tizen|Web0S|AFT|BRAVIA/i.test(navigator.userAgent) ? "TV" : "ontouchstart" in window ? "TABLET" : "LAPTOP";
+  const LOCK = '<svg viewBox="0 0 24 24" width="74" height="74" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#07609c" stroke-width="2.4"/><rect x="4" y="10" width="16" height="12" rx="2.500" fill="#110e42"/><circle cx="12" cy="15.200" r="1.800" fill="#bee4f1"/><path d="M12 16v3" stroke="#bee4f1" stroke-width="1.800"/></svg>';
+  let recheck = () => {
+  };
+  const KEPT = "qatarat.key";
+  let KEY = "";
+  try {
+    KEY = localStorage.getItem(KEPT) || "";
+  } catch (e) {
+  }
+  const hold = (k) => {
+    KEY = k;
+    try {
+      k ? localStorage.setItem(KEPT, k) : localStorage.removeItem(KEPT);
+    } catch (e) {
+    }
+  };
+  const box = (kind, title, text, fields, go, send) => {
+    let e = document.querySelector("#stop");
+    if (e && e.dataset.kind === kind) return e;
+    if (e) e.remove();
+    e = document.createElement("form");
+    e.id = "stop";
+    e.dataset.kind = kind;
+    document.body.classList.add("stop");
+    e.append(document.querySelector("h1 img").cloneNode());
+    const h = document.createElement("h2"), p = document.createElement("p"), er = document.createElement("small"), b = document.createElement("button");
+    h.textContent = title;
+    p.textContent = text;
+    er.className = "er";
+    er.setAttribute("role", "alert");
+    b.className = "main";
+    b.textContent = go;
+    e.append(h, p);
+    const inputs = fields.map(([label, pin]) => {
+      const l = document.createElement("label"), i = document.createElement("input");
+      l.textContent = label;
+      if (pin) {
+        i.type = "password";
+        i.inputMode = "numeric";
+        i.maxLength = 6;
+        i.autocomplete = "off";
+      } else {
+        i.type = "text";
+        i.autocapitalize = "none";
+        i.autocomplete = "username";
+        i.spellcheck = false;
+      }
+      l.append(i);
+      e.append(l);
+      return i;
+    });
+    e.append(er, b);
+    e.onsubmit = (x) => {
+      x.preventDefault();
+      if (b.disabled) return;
+      b.disabled = true;
+      er.textContent = "Checking";
+      send(inputs.map((i) => i.value.trim()), (t) => {
+        b.disabled = false;
+        er.textContent = t;
+        inputs.forEach((i) => {
+          if (i.type === "password") i.value = "";
+        });
+      });
+    };
+    document.body.append(e);
+    inputs[0].focus();
+    return e;
+  };
+  const enter = (b) => {
+    hold(b.key);
+    stopped("");
+    recheck(true);
+  };
+  const COMPANY = "https://script.google.com/a/macros/qatarat.qa/s/AKfycbwTqcDOwhbjTegjuoDUkih4J6kkDRkxmLsJaGs4IlFazWntFNNTaXRp9qzCauK6VUwWOQ/exec";
+  const loginPage = () => {
+    const e = box("login", "Login", "Choose how you want to log in.", [["Username"], ["Password (6 numbers)", 1]], "Open the board", ([u, p2], bad) => google.script.run.withSuccessHandler((b) => b.key ? enter(b) : bad(b.error)).withFailureHandler(() => bad("No connection. Please try again.")).login(u, p2));
+    if (e.querySelector("select")) return;
+    const l = document.createElement("label"), s = document.createElement("select"), a = document.createElement("a"), p = e.querySelector("p"), mine = [...e.querySelectorAll("label"), e.querySelector("button.main"), e.querySelector(".er")];
+    l.textContent = "Log in with";
+    for (const [v, t] of [["", "Choose"], ["mail", "Qatarat email (@qatarat.qa)"], ["user", "Username"]]) {
+      const o = document.createElement("option");
+      o.value = v;
+      o.textContent = t;
+      s.append(o);
+    }
+    a.className = "go";
+    a.href = COMPANY;
+    a.target = "_top";
+    a.textContent = "Continue with Qatarat email";
+    l.append(s);
+    p.after(l);
+    e.append(a);
+    const show2 = () => {
+      const v = s.value;
+      mine.forEach((x) => {
+        x.hidden = v !== "user";
+      });
+      a.hidden = v !== "mail";
+      p.textContent = v === "mail" ? "Only @qatarat.qa emails can open. A new person waits until Mr. Jerin approves." : v === "user" ? "Enter the username and password that Mr. Jerin gave you." : "Choose how you want to log in.";
+      if (v === "user") e.querySelector("input").focus();
+    };
+    s.onchange = show2;
+    show2();
+  };
+  const pinPage = () => {
+    const e = box("pin", "Change password", "Choose your own password with 6 numbers. Only you will know it.", [["Old password", 1], ["New password", 1], ["New password again", 1]], "Save the new password", ([o, n, m], bad) => n !== m ? bad("The two new passwords are not the same.") : google.script.run.withSuccessHandler((b) => b.key ? enter(b) : bad(b.error)).withFailureHandler(() => bad("No connection. Please try again.")).changePin(KEY, o, n));
+    if (e.querySelector(".row")) return;
+    const row = document.createElement("div");
+    row.className = "row";
+    for (const [t, f] of [["Log out", () => {
+      const k = KEY;
+      hold("");
+      google.script.run.logout(k);
+      recheck();
+    }], ["Back to the board", () => stopped("")]]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "plain";
+      b.textContent = t;
+      b.onclick = f;
+      row.append(b);
+    }
+    e.append(row);
+  };
+  const stopped = (why, me) => {
+    if (why === "LOGIN") {
+      hold("");
+      loginPage();
+      return;
+    }
+    const f = document.querySelector("form#stop");
+    if (f && why) f.remove();
+    let e = document.querySelector("#stop");
+    document.body.classList.toggle("stop", !!why);
+    if (!why) {
+      if (e) e.remove();
+      return;
+    }
+    if (!e) {
+      e = document.createElement("div");
+      e.id = "stop";
+      const logo = document.querySelector("h1 img").cloneNode(), h = document.createElement("h2"), p = document.createElement("p"), who = document.createElement("small"), b = document.createElement("button");
+      b.className = "main";
+      b.textContent = "Check again";
+      b.onclick = () => {
+        b.textContent = "Checking";
+        recheck();
+        setTimeout(() => {
+          b.textContent = "Check again";
+        }, 4e3);
+      };
+      e.append(logo);
+      e.insertAdjacentHTML("beforeend", LOCK);
+      e.append(h, p, who, b);
+      document.body.append(e);
+    }
+    e.querySelector("h2").textContent = why === "WAITING" ? "Waiting for approval" : "Access stopped";
+    e.querySelector("p").textContent = "Mr. Jerin needs to approve your access. Please contact him. This page opens by itself after he approves.";
+    e.querySelector("small").textContent = me ? "You are signed in as " + me : "";
+  };
+  const SOURCE = (() => {
+    const subs = /* @__PURE__ */ new Set(), data = {}, text = {}, busy = [false, false, false], timer = [];
+    let ready, count = true, off = false;
+    const first = new Promise((r) => {
+      ready = r;
+    });
+    const time = (a) => new Date(a[0], a[1] - 1, a[2], a[3], a[4], a[5]).getTime(), when = {};
+    const give = (s) => {
+      const rows = data[s.key];
+      if (rows) s.draw({ type: "data", result: { payload: { values: rows }, cache: { storedAt: when[s.key] } } });
+    };
+    const again = (k, ms) => {
+      clearTimeout(timer[k]);
+      timer[k] = setTimeout(() => read(k), ms);
+    };
+    const shut = (b) => {
+      off = true;
+      stopped(b.no, b.me);
+      for (const n in data) {
+        delete data[n];
+        delete text[n];
+        delete when[n];
+      }
+    };
+    let asking = false;
+    const ask = (now) => {
+      if (now === true) {
+        for (const k of [0, 1, 2]) {
+          busy[k] = false;
+          read(k, true);
+          read(k);
+        }
+        return;
+      }
+      if (!KEY) {
+        if (!document.querySelector("form#stop[data-kind=login]")) shut({ no: "LOGIN" });
+        return;
+      }
+      if (asking || document.hidden) return;
+      asking = true;
+      const free = setTimeout(() => {
+        asking = false;
+      }, 3e4), end = () => {
+        clearTimeout(free);
+        asking = false;
+      };
+      google.script.run.withSuccessHandler((b) => {
+        end();
+        if (b.no) {
+          if (!off) read(0);
+          shut(b);
+        } else if (off) for (const k of [0, 1, 2]) {
+          read(k, true);
+          read(k);
+        }
+      }).withFailureHandler(end).ping(KEY);
+    };
+    recheck = ask;
+    setInterval(ask, device === "TV" ? 3e4 : 1e4);
+    document.addEventListener("visibilitychange", ask);
+    function read(k, quick) {
+      if (!KEY) return;
+      if (busy[k] && !quick) return;
+      if (!quick) busy[k] = true;
+      const slow = quick ? 0 : setTimeout(() => {
+        busy[k] = false;
+        again(k, 1e3);
+      }, 9e4), end = () => {
+        if (!quick) {
+          clearTimeout(slow);
+          busy[k] = false;
+        }
+      };
+      const mark = !quick && k === 0 && count;
+      if (mark) count = false;
+      google.script.run.withSuccessHandler((b) => {
+        end();
+        if (b.none) return;
+        if (b.no) {
+          shut(b);
+          if (!quick) again(k, 6e4);
+          return;
+        }
+        if (off) {
+          off = false;
+          if (!document.querySelector("form#stop[data-kind=pin]")) stopped();
+        }
+        seen = b.seen;
+        SHIFT = time(b.now) - Date.now();
+        const at = time(b.at);
+        let news = 0, miss = 0;
+        for (const n in b.data) {
+          if (!b.data[n]) {
+            miss++;
+            continue;
+          }
+          if (when[n] > at) continue;
+          when[n] = at;
+          const t = JSON.stringify(b.data[n]);
+          if (t === text[n]) continue;
+          text[n] = t;
+          data[n] = b.data[n];
+          news++;
+          subs.forEach((s) => {
+            if (s.key === n) give(s);
+          });
+        }
+        ready();
+        if (!news) upd("Updated " + new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
+        if (!quick) again(k, miss ? 2e4 : 6e4);
+      }).withFailureHandler((e) => {
+        end();
+        console.error(e);
+        if (!Object.keys(data).length) document.querySelector("#note").textContent = "Sheet not reached, trying again";
+        if (!quick) again(k, 2e4);
+      }).getPart(k, !!quick, device, mark, KEY);
+    }
+    if (KEY) for (const k of [0, 1, 2]) {
+      read(k, true);
+      read(k);
+    }
+    else shut({ no: "LOGIN" });
+    {
+      const a = document.createElement("button");
+      a.id = "acc";
+      a.textContent = "Login";
+      a.setAttribute("aria-label", "Change password or log out");
+      a.onclick = pinPage;
+      document.querySelector("#now").after(a);
+    }
+    return { first, mcp: { watchTool(server, tool, i, draw2) {
+      const s = { key: i.spreadsheetId + "|" + i.range, draw: draw2 };
+      subs.add(s);
+      setTimeout(() => give(s), 0);
+      return () => subs.delete(s);
+    }, invalidate: async () => {
+      ask();
+      for (const k of [0, 1, 2]) read(k);
+    } } };
+  })();
+  window.board = { use: async (n) => {
+    if (n !== "mcp") return null;
+    await SOURCE.first;
+    return SOURCE.mcp;
+  } };
+  var _a;
+  {
+    let run2 = function(id) {
+      var _a2, _b, _c;
+      const lane = lanes[id];
+      if (!lane || document.body.classList.contains("rep")) return;
+      const el2 = $("#" + id + " .run"), at = (_b = (_a2 = lane.anim) == null ? void 0 : _a2.effect.getComputedTiming().progress) != null ? _b : 0;
+      (_c = lane.anim) == null ? void 0 : _c.cancel();
+      el2.replaceChildren();
+      const once = () => {
+        const f = document.createDocumentFragment();
+        for (const parts of lane.items) {
+          const s = document.createElement("span");
+          for (const [t, tag] of parts) {
+            const e = document.createElement(tag || "b");
+            e.style.fontWeight = "inherit";
+            e.textContent = t;
+            s.append(e);
+          }
+          f.append(s);
+        }
+        return f;
+      };
+      el2.append(once());
+      const w = el2.scrollWidth;
+      if (!w) return;
+      for (let i = 0; i < Math.ceil(VW() / w); i++) el2.append(once());
+      lane.anim = el2.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-w}px)` }], { duration: w / SPEEDS[speed] * 1e3, iterations: Infinity });
+      lane.anim.currentTime = at * w / SPEEDS[speed] * 1e3;
+      if (!playing) lane.anim.pause();
+    }, show2 = function(id, big, name, items, bars, mark, words2) {
+      PART.month[id] = { name, big, items, bars, mark, words: words2 };
+      apply2(id);
+    }, execs2 = function() {
+      var _a2, _b, _c;
+      const R = petDaily != null ? petDaily : [], out = { by: {}, q: 0, v: 0, mq: num(((_a2 = R.map((r) => cell(r[0]).match(/^Qty ([\d,]+)\s*\|/)).find(Boolean)) != null ? _a2 : [])[1]), month: (_c = (_b = R[1] ? cell(R[1][0]).match(/\d{1,2} ([A-Z]{3})[A-Z]* \d{4}/) : null) == null ? void 0 : _b[1]) != null ? _c : "" }, name = (c2) => cell(c2).replace(/^(BDM|SM) - /, "").replace(/\s*\(.*\)/, "");
+      const e = R.findIndex((r) => cell(r[0]) === "Executive" && cell(r[1]) === "Qty today");
+      if (e < 0) return out;
+      for (let i = e + 1; i < R.length && cell(R[i][0]) && cell(R[i][0]) !== "TOTAL"; i++) out.by[name(R[i][0])] = { q: num(R[i][1]), v: num(R[i][2]), t: num(R[i][3]), mq: 0 };
+      const T = R.slice(e).find((r) => cell(r[0]) === "TOTAL"), all = Object.values(out.by);
+      out.q = num(T == null ? void 0 : T[1]) || all.reduce((x, r) => x + r.q, 0);
+      out.v = num(T == null ? void 0 : T[2]) || all.reduce((x, r) => x + r.v, 0);
+      const h = R.findIndex((r) => cell(r[0]) === "Executive" && cell(r[1]) === "Item"), c = h < 0 ? -1 : R[h].findIndex((x) => cell(x) === "Qty month");
+      if (c > 0) {
+        for (let i = h + 1; i < R.length && !/^(Type|Customer type)$/.test(cell(R[i][0])); i++) if (/^TOTAL /.test(cell(R[i][1])) && out.by[name(R[i][0])]) out.by[name(R[i][0])].mq = num(R[i][c]);
+      }
+      return out;
+    }, pet2 = function(rows) {
+      var _a2, _b, _c, _d;
+      petRows = rows;
+      const all = rows.slice(0, 8).flat().join(" "), top = rows.findIndex((r) => r.some((c) => cell(c).includes("OVERALL TARGET")));
+      if (top < 0) throw new Error("The PET report has another shape");
+      const under = (w) => {
+        var _a3;
+        return num((_a3 = rows[top + 1]) == null ? void 0 : _a3[rows[top].findIndex((c) => cell(c).includes(w) && !cell(c).includes("%"))]);
+      };
+      const table = (w) => {
+        const h = rows.findIndex((r) => cell(r[0]) === w), out = [];
+        if (h < 0) return out;
+        const col = (n) => rows[h].findIndex((c) => cell(c) === n);
+        for (let i = h + 1; i < rows.length && !cell(rows[i][0]).startsWith("TOTAL"); i++) if (cell(rows[i][0])) out.push({ name: cell(rows[i][0]).replace(/^(BDM|SM) - /, "").replace(/\s*\(.*\)/, ""), t: num(rows[i][col("Month target")]), a: num(rows[i][col("ACTUAL ACHIEVED")]) });
+        return out;
+      };
+      const t = under("OVERALL TARGET"), a = under("ACTUAL ACHIEVED"), [, d1, d2] = (_a2 = all.match(/Working day (\d+) of (\d+)/)) != null ? _a2 : [], goal = d2 > 0 ? t * d1 / d2 : 0, month = (_c = ((_b = all.match(/Month:\s*([A-Za-z]+)/)) != null ? _b : [])[1]) != null ? _c : "", upTo = ((_d = all.match(/Data up to (\d+-[A-Za-z]+)/)) != null ? _d : [])[1];
+      if (!a && !t) throw new Error("The PET total is not ready");
+      const line = (r) => r.t ? [[r.name + " "], [pct(r.a, r.t) + " ", "em"], [full(r.a) + " of " + full(r.t), "s"]] : [[r.name + " "], [full(r.a), "s"]];
+      show2("pet", t ? pct(a, t) : full(a), "PET " + month.slice(0, 3), [
+        [["PET target " + month + " "], [pct(a, t), "em"]],
+        [["Achieved "], [full(a), "em"], [" of " + full(t), "s"]],
+        [[a >= t ? "Target reached" : "Left "], [a >= t ? "" : full(t - a), "em"]],
+        ...goal ? [[[a >= goal ? "Ahead of today's goal by " : "Behind today's goal by "], [full(Math.abs(a - goal)), "em"]]] : [],
+        ...table("Product group").filter((r) => r.t || r.a > 1e3).map(line),
+        ...((D) => {
+          const E = table("Executive"), sum = E.reduce((x, r) => x + r.a, 0);
+          return E.filter((r) => r.a > 0).map((r) => {
+            var _a3;
+            const q = D.month === month.slice(0, 3).toUpperCase() ? (_a3 = D.by[r.name]) == null ? void 0 : _a3.mq : 0;
+            return [[r.name + "  "], ...q ? [["Qty "], [full(q), "em"], [" (" + pct(q, D.mq) + ")   ", "s"]] : [], ["Value "], [full(r.a) + " QAR", "em"], [" (" + pct(r.a, sum) + ") of overall", "s"], ...r.t ? [["   Target " + pct(r.a, r.t), "s"]] : []];
+          });
+        })(execs2()),
+        ...upTo ? [[["Data up to " + upTo, "s"]]] : []
+      ], [[t ? 100 * a / t : 0, "#ffefc2"]], t && goal ? 100 * goal / t : 0, [`${full(a)} of ${full(t)} QAR`, goal ? `Goal by now ${full(goal)}` : ""]);
+    }, coupon2 = function(rows, m) {
+      var _a2, _b, _c, _d, _e;
+      const under = (w) => {
+        var _a3, _b2;
+        for (let i = 0; i < 20; i++) {
+          const c = ((_a3 = rows[i]) != null ? _a3 : []).findIndex((x) => cell(x) === w);
+          if (c >= 0) return cell((_b2 = rows[i + 1]) == null ? void 0 : _b2[c]) ? num(rows[i + 1][c]) : null;
+        }
+        return null;
+      };
+      const table = (w, second) => {
+        const h = rows.findIndex((r) => cell(r[1]) === w && cell(r[2]) === second), out = [];
+        if (h < 0) return out;
+        const v = rows[h].findIndex((c) => cell(c) === "TOTAL (QAR)");
+        for (let i = h + 1; i < rows.length && !/^TOTAL/.test(cell(rows[i][1])); i++) if (cell(rows[i][1]) && num(rows[i][v]) > 0) out.push({ name: cell(rows[i][1]), who: cell(rows[i][2]), v: num(rows[i][v]) });
+        return out;
+      };
+      const total = under("OVERALL SALES (QAR)");
+      if (total === null) throw new Error("The coupon total is not ready");
+      const cash = (_a2 = under("CASH SALES (QAR)")) != null ? _a2 : 0, credit = (_b = under("CREDIT SALES (QAR)")) != null ? _b : 0, books = (_c = under("TOTAL BOOKS")) != null ? _c : 0, down = (x, y) => y.v - x.v, day2 = table("DAY", "DATE").at(-1);
+      const mon = TABS[m][0] + TABS[m].slice(1).toLowerCase(), part = (n, v) => [[n + " "], [full(v) + " ", "em"], [pct(v, total, 0), "s"]];
+      show2("cou", full(total), "Coupon " + mon, [
+        [["Coupon sales " + mon + " "], [full(total), "em"], [" QAR, " + full(books) + " books", "s"]],
+        part("Cash", cash),
+        part("Credit", credit),
+        part("New", (_d = under("NEW SALES (QAR)")) != null ? _d : 0),
+        part("Renewal", (_e = under("RENEWAL SALES (QAR)")) != null ? _e : 0),
+        ...day2 ? [[["Last day " + day2.who + " "], [full(day2.v), "em"]]] : [],
+        ...table("COUPON", "STATUS").map((r) => part(r.name, r.v)),
+        [["Executives", "s"]],
+        ...table("EXECUTIVE", "STATUS").sort(down).map((r) => part(r.name, r.v)),
+        [["Top routes", "s"]],
+        ...table("ROUTE", "DRIVER NOW").sort(down).slice(0, 5).map((r) => part(r.name + " " + r.who, r.v))
+      ], total ? [[100 * cash / total, "#2e8bff"], [100 * credit / total, "#ff7b3a"]] : [], 0, [`Cash ${full(cash)} (${pct(cash, total, 0)})`, `Credit ${full(credit)} (${pct(credit, total, 0)})`]);
+    }, newcd2 = function() {
+      var _a2, _b;
+      const rows = cdDay;
+      if (!rows) return;
+      const h = rows.findIndex((r) => cell(r[0]) === "NAME"), tot = rows.find((r) => /TOTAL$/.test(cell(r[0])) && cell(r[1]) === "");
+      if (h < 0 || !tot) throw new Error("The new CD report has another shape");
+      const col = (w) => rows[h].findIndex((c) => cell(c).includes(w)), C = { n: col("TOTAL NEW"), a: col("COUNTS FOR TARGET"), g: col("GALLON"), p: col("PET"), v: col("COUPON VALUE"), t: rows[h].findIndex((c) => /TARGET$/.test(cell(c)) && !/ACHIEVED/.test(cell(c))) };
+      const people = [];
+      for (let i = h + 1; i < rows.length && !/COUPON WISE/.test(cell(rows[i][0])); i++) if (["ACTIVE", "INACTIVE"].includes(cell(rows[i][2])) && num(rows[i][C.n]) > 0) people.push({ name: cell(rows[i][0]).replace(/^(BDM|SM) - /, ""), type: cell(rows[i][1]), n: num(rows[i][C.n]), a: num(rows[i][C.a]), t: num(rows[i][C.t]) });
+      const T = (k) => num(tot[C[k]]), mon = (_b = ((_a2 = rows.slice(0, 5).flat().join(" ").match(/\d\d-([A-Z][a-z]{2})-/)) != null ? _a2 : [])[1]) != null ? _b : "", group = (label2, of) => {
+        const list = people.filter((p) => of(p.type)).sort((x, y) => y.n - x.n);
+        return list.length ? [[[label2, "s"]], ...list.map((p) => [[p.name + " "], [full(p.n), "em"], ...p.t ? [[" of " + full(p.t) + ", " + pct(p.a, p.t, 0), "s"]] : []])] : [];
+      };
+      let last2 = null;
+      rows[h].forEach((c, i) => {
+        if (/^\d\d$/.test(cell(c)) && num(tot[i]) > 0 && (mon.toUpperCase() !== TABS[NOW().getMonth()] || +cell(c) < NOW().getDate())) last2 = [+cell(c), num(tot[i])];
+      });
+      const head3 = {};
+      (cdDash != null ? cdDash : []).forEach((r, i) => {
+        if (cell(r[1]) === "TOTAL NEW CUSTOMERS") r.forEach((c, k) => {
+          var _a3;
+          if (cell(c)) head3[cell(c)] = num((_a3 = cdDash[i + 1]) == null ? void 0 : _a3[k]);
+        });
+      });
+      const kind = (w, t) => head3[w] ? [[[t + " "], [full(head3[w]), "em"]]] : [];
+      show2("new", full(T("n")), "New CD " + mon, [
+        [["New customers " + mon + " "], [full(T("n")), "em"]],
+        [["Target achieved "], [pct(T("a"), T("t"), 0) + " ", "em"], [full(T("a")) + " of " + full(T("t")), "s"]],
+        [["Gallon "], [full(T("g")), "em"]],
+        [["PET "], [full(T("p")), "em"]],
+        ...last2 ? [[["Last day " + last2[0] + " " + mon + " "], [full(last2[1]) + " new", "em"]]] : [],
+        ...kind("COUPON CUSTOMERS", "Coupon customers"),
+        ...kind("DELIVERY NOTE CUSTOMERS", "Delivery note"),
+        ...kind("NO COUPON YET", "No coupon yet"),
+        [["Coupon value "], [full(T("v")), "em"], [" QAR", "s"]],
+        ...group("Key accounts", (t) => t === "KEY ACCOUNT"),
+        ...group("Executives", (t) => t === "EXECUTIVE"),
+        ...group("Customer support", (t) => t === "CS"),
+        ...group("Drivers", (t) => t === "DRIVER")
+      ], [[T("t") ? 100 * T("a") / T("t") : 0, "#ffd84a"]], 0, [`Target ${full(T("a"))} of ${full(T("t"))} (${pct(T("a"), T("t"), 0)})`, `Gallon ${full(T("g"))}, PET ${full(T("p"))}`]);
+    }, watch2 = function() {
+      stops.forEach((f) => f());
+      stops = [];
+      const m = monthNow = NOW().getMonth();
+      raw.m = m;
+      for (const [id, spreadsheetId, range, draw3] of [
+        ["pet", PET, "Actual Target!A1:N70", (r) => {
+          raw.act = r;
+          pet2(r);
+        }],
+        ["cou", COUPON, TABS[m] + "!A1:Q375", (r) => {
+          raw.cou = r;
+          coupon2(r, m);
+          couRows.now = couponDays2(r, m, NOW().getFullYear());
+          couponParts2();
+        }],
+        ["new", NEWCD, "DAILY REPORT!A1:AP60", (r) => {
+          raw.cd = cdDay = r;
+          newcd2();
+        }],
+        ["new", NEWCD, "DASHBOARD!A1:Q60", (r) => {
+          raw.dash = cdDash = r;
+          newcd2();
+        }],
+        ["", PET, "FOC Report!A1:P65", (r) => {
+          raw.foc = r;
+        }],
+        ["", PET, "Daily Report!A1:L232", (r) => {
+          raw.day = r;
+          petDaily = r;
+          petParts2();
+          if (petRows) pet2(petRows);
+        }],
+        ["", PET, "CalcD!A1:E2000", (r) => {
+          petDays = r.map((x) => ({ o: day(x[0]), type: cell(x[1]), v: num(x[3]), q: num(x[4]) })).filter((x) => x.o);
+          petParts2();
+        }],
+        ["", NEWCD, "DATA ENTRY NEW CD!X6300:AC12766", newParts2],
+        ...m ? [["", COUPON, TABS[m - 1] + "!A1:Q375", (r) => {
+          couRows.old = couponDays2(r, m - 1, NOW().getFullYear());
+          couponParts2();
+        }]] : []
+      ])
+        stops.push(mcp.watchTool(SERVER, TOOL, { spreadsheetId, range }, (ev) => {
+          var _a2, _b, _c, _d;
+          try {
+            if (ev.type === "error") throw ev.error;
+            const p = typeof ev.result.payload === "string" ? JSON.parse(ev.result.payload) : ev.result.payload, rows = (_b = p == null ? void 0 : p.values) != null ? _b : (_a2 = p == null ? void 0 : p.content) == null ? void 0 : _a2.values;
+            if (!Array.isArray(rows)) throw new Error("no rows");
+            draw3(rows.map((r) => Array.isArray(r) ? r : []));
+            if (id !== "new" || cdDay) ok[id] = true;
+            upd("Updated " + new Date((_d = (_c = ev.result.cache) == null ? void 0 : _c.storedAt) != null ? _d : NOW()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
+          } catch (e) {
+            note(why(e));
+            if (id && !ok[id]) {
+              lanes[id] = { ...lanes[id], items: [[[why(e)]]] };
+              run2(id);
+            }
+          }
+        }, { cache: { staleTime: 6e4 }, refetchInterval: EVERY }));
+    }, tableOf2 = function(rows, first, second, c0 = 0, stop = /^(⭐ )?(TOTAL|CHOSEN TOTAL|CATEGORY TOTAL)/i, skip = 2) {
+      const h = rows.findIndex((r) => low(r[c0]) === first && (!second || r.some((c, i) => i > c0 && low(c).startsWith(second))));
+      const none = { rows: [], sum: null, get: () => "", col: () => -1, head: [] };
+      if (h < 0) return none;
+      const heads = rows[h].map(low), col = (w, add = 0) => {
+        let i = heads.findIndex((x, k) => k >= c0 && x === w);
+        if (i < 0) i = heads.findIndex((x, k) => k >= c0 && x.startsWith(w));
+        return i < 0 ? -1 : i + add;
+      }, out = [];
+      let sum = null, blank = 0;
+      for (let i = h + 1; i < rows.length; i++) {
+        const n = clean(rows[i][c0]);
+        if (stop.test(n)) {
+          sum = rows[i];
+          break;
+        }
+        if (!n || n === "-") {
+          if (++blank > skip) break;
+          continue;
+        }
+        blank = 0;
+        out.push(rows[i]);
+      }
+      return { rows: out, sum, head: rows[h], col, get: (r, w, add) => cell(r == null ? void 0 : r[col(w, add)]) };
+    }, pagesNow2 = function() {
+      var _a2, _b, _c;
+      const strip = VH() <= 200, one = strip && document.body.classList.contains("one"), out = [];
+      const fit = (w) => Math.max(1, Math.floor((VW() - 310) / w)), k = one ? 1 : 2, rowsBig = Math.max(3, Math.floor((VH() - (VW() < 560 ? 368 : 290)) / 41));
+      for (const make of REPORTS) {
+        let r;
+        try {
+          r = make();
+        } catch (e) {
+          console.warn("report left out: " + (e == null ? void 0 : e.message));
+          continue;
+        }
+        if (!((_a2 = r.cards) != null ? _a2 : r.rows).length) continue;
+        const n = fit(Math.max(...((_b = r.cards) != null ? _b : r.rows).map((x) => x[0].length)) > 17 ? 345 : 240), most = strip ? n * k : r.cards ? 99 : rowsBig, list = strip && r.rows ? r.rows.map((x) => [x[0], x[r.v], r.s(x)]) : (_c = r.cards) != null ? _c : r.rows, many = Math.ceil((list.length + (!strip && r.sum ? 1 : 0)) / most), size2 = Math.ceil(list.length / many);
+        for (let i = 0; i < many; i++) out.push({ ...r, list: list.slice(i * size2, (i + 1) * size2), part: many > 1 ? i + 1 + " of " + many : "", last: i === many - 1, strip, n: size2 <= n ? n : Math.ceil(size2 / k), k: size2 <= n ? 1 : k });
+      }
+      out.forEach((p, i) => {
+        p.no = i + 1;
+        p.of = out.length;
+      });
+      return out;
+    }, draw2 = function(p) {
+      $("#rep").className = p.g;
+      paint($("#rep"), p.no - 1);
+      $("#rep h2").textContent = p.t;
+      $("#rep h2").insertAdjacentHTML("afterbegin", iconOf(p));
+      $("#rep hgroup p").textContent = [p.sub, p.part, p.strip ? "" : "page " + p.no + " of " + p.of].filter(Boolean).join("  |  ");
+      const box2 = $("#body");
+      box2.replaceChildren();
+      if (p.cards || p.strip) {
+        const c = el("div", void 0, "cards");
+        c.style.setProperty("--n", p.n);
+        c.style.setProperty("--k", p.k);
+        for (const [b, v, s] of p.list) {
+          const d = el("div");
+          d.append(el("b", b), el("strong", v), el("small", s));
+          c.append(d);
+        }
+        return box2.append(c);
+      }
+      const t = el("table", void 0, (p.cols.length < 2 ? "only" : p.p < 0 && p.cols[p.cols.length - 1] !== "Change so far" ? "wide" : "") + (p.best ? " top3" : "")), far = p.cols[p.cols.length - 1] === "Change so far", keep = (i) => i === 0 || i === p.v || i === p.p || far && i === p.cols.length - 1, hr = el("tr");
+      p.cols.forEach((c, i) => hr.append(el("th", c, keep(i) ? "" : "x")));
+      t.append(hr);
+      const line = (r, cls) => {
+        const tr = el("tr", void 0, cls);
+        r.forEach((c, i) => {
+          const td = el("td", void 0, [i === p.v && "v", i === p.p && "pc", !keep(i) && "x"].filter(Boolean).join(" "));
+          if (i === p.p && c !== "-") {
+            const b = el("i");
+            b.style.setProperty("--w", Math.min(100, num(c)) + "%");
+            td.append(b);
+          }
+          td.append(c != null ? c : "");
+          tr.append(td);
+        });
+        t.append(tr);
+      };
+      p.list.forEach((r) => {
+        var _a2;
+        const n = (_a2 = p.best) == null ? void 0 : _a2.get(r);
+        line(r, n <= 3 ? "best b" + n : void 0);
+        if (n <= 3) t.lastChild.firstChild.prepend(medal(n));
+      });
+      if (p.sum && p.last) line([/TOTAL/.test(p.sum[0]) ? "TOTAL" : p.sum[0], ...p.sum.slice(1)], "sum");
+      const rows = p.list.length + (p.sum && p.last ? 1 : 0);
+      t.style.setProperty("--row", Math.min(62, Math.max(36, ($("#body").clientHeight - 44) / rows)) + "px");
+      box2.append(t);
+      const more = box2.scrollHeight - box2.clientHeight;
+      if (more > 0) t.style.setProperty("--row", Math.max(28, parseFloat(t.style.getPropertyValue("--row")) - more / rows - 0.5) + "px");
+    }, compare2 = function(id, name, o, unit, list) {
+      SUM[id] = { o, unit, list };
+      const p = nice(before(o).m), c = nice(o.m), [x] = list, u = unit ? " " + unit : "", now = "1-" + o.d + " " + c, was = "1-" + o.d + " " + p;
+      PART.comp[id] = { name: name + " " + c + " vs " + p, big: turnOf(x.sofar, x.sofarBefore), bars: [[100 * x.sofar / Math.max(x.sofar, x.sofarBefore, 1), TINT[id][0]]], mark: 100 * x.sofarBefore / Math.max(x.sofar, x.sofarBefore, 1), words: [now + ": " + full(x.sofar) + u, was + ": " + full(x.sofarBefore) + u], items: [
+        [[name.toUpperCase() + " - " + c.toUpperCase() + " VS " + p.toUpperCase()]],
+        [[now + " "], [full(x.sofar) + u, "em"], [" against " + was + " "], [full(x.sofarBefore) + u, "s"], [" " + turnOf(x.sofar, x.sofarBefore), "em"]],
+        [[x.sofar >= x.sofarBefore ? "More by " : "Less by "], [full(Math.abs(x.sofar - x.sofarBefore)) + u, "em"]],
+        [["Same date " + o.d + " " + c + " "], [full(x.day) + u, "em"], [" against " + o.d + " " + p + " "], [x.dayBefore ? full(x.dayBefore) + u : "0", "s"], [x.dayBefore ? " " + turnOf(x.day, x.dayBefore) : "", "em"]],
+        ...list.slice(1).filter((r) => r.sofar || r.sofarBefore).map((r) => [[r.name + " "], [full(r.sofar), "em"], [" against " + full(r.sofarBefore) + " ", "s"], [turnOf(r.sofar, r.sofarBefore), "em"]])
+      ] };
+      apply2(id);
+    }, petParts2 = function() {
+      var _a2;
+      const o = last(petDays);
+      if (!o) return;
+      const of = (t) => (r) => !t || r.type === t ? r.v : 0, S = [four("PET sales", petDays, of(), o), four("Qty", petDays, (r) => r.type === "FREE" ? 0 : r.q, o), four("Cash", petDays, of("CASH"), o), four("Credit", petDays, of("CREDIT"), o)], [x, q, c, d] = S;
+      const more = [], R = petDaily != null ? petDaily : [], full0 = R[1] ? cell(R[1][0]).match(/(\d{1,2}) ([A-Z]{3})[A-Z]* (\d{4})/) : null;
+      if (full0 && +full0[1] === o.d && full0[2] === TABS[o.m]) {
+        const h = R.findIndex((r) => cell(r[2]) === "TARGET TODAY = 100%"), t = h < 0 ? 0 : num((_a2 = R[h + 1]) == null ? void 0 : _a2[2]);
+        if (t) more.push([["Target of the day "], [pct(x.day, t), "em"], [" of " + full(t), "s"]]);
+        const D = execs2();
+        for (const [n, e] of Object.entries(D.by)) if (e.v || e.q) more.push([[n + "  "], ["Qty "], [full(e.q), "em"], [" (" + pct(e.q, D.q) + ")   ", "s"], ["Value "], [full(e.v) + " QAR", "em"], [" (" + pct(e.v, D.v) + ") of overall", "s"], ...e.t ? [["   Target " + pct(e.v, e.t), "s"]] : []]);
+      }
+      PART.date.pet = { ...share("pet", c, d, x.day), name: "PET " + label(o), big: full(x.day), items: [[["PET sales " + o.d + " " + nice(o.m) + " "], [full(x.day) + " QAR", "em"]], [["Qty "], [full(q.day), "em"]], [["Cash "], [full(c.day) + " ", "em"], [pct(c.day, x.day, 0), "s"]], [["Credit "], [full(d.day) + " ", "em"], [pct(d.day, x.day, 0), "s"]], ...more] };
+      compare2("pet", "PET", o, "QAR", S);
+    }, couponDays2 = function(rows, m, y) {
+      const h = rows.findIndex((r) => cell(r[1]) === "DAY" && cell(r[2]) === "DATE");
+      if (h < 0) return [];
+      const C = (w) => rows[h].findIndex((c) => cell(c) === w), out = [], k = [["v", "TOTAL (QAR)"], ["b", "TOTAL BOOKS"], ["n", "NEW (QAR)"], ["r", "RENEWAL (QAR)"], ["c", "CASH (QAR)"], ["d", "CREDIT (QAR)"]].map(([a, w]) => [a, C(w)]);
+      for (let i = h + 1; i < rows.length && /^\d+$/.test(cell(rows[i][1])); i++) {
+        const d = +cell(rows[i][1]), r = { o: { d, m, y, k: y * 1e4 + m * 100 + d } };
+        for (const [a, c] of k) r[a] = num(rows[i][c]);
+        out.push(r);
+      }
+      return out;
+    }, couponParts2 = function() {
+      var _a2, _b, _c, _d;
+      const all = [...(_a2 = couRows.now) != null ? _a2 : [], ...(_b = couRows.old) != null ? _b : []], o = last(((_c = couRows.now) != null ? _c : []).filter((r2) => r2.v));
+      if (!o) return;
+      const S = [["Coupon sales", "v"], ["Books", "b"], ["New", "n"], ["Renewal", "r"], ["Cash", "c"], ["Credit", "d"]].map(([n2, k]) => four(n2, all, (r2) => r2[k], o)), [v, b, n, r, c, d] = S;
+      PART.date.cou = { ...share("cou", c, d, v.day), name: "Coupon " + label(o), big: full(v.day), items: [[["Coupon sales " + o.d + " " + nice(o.m) + " "], [full(v.day) + " QAR", "em"], [", " + full(b.day) + " books", "s"]], ...[n, r, c, d].map((x) => [[x.name + " "], [full(x.day) + " ", "em"], [pct(x.day, v.day, 0), "s"]])] };
+      if ((_d = couRows.old) == null ? void 0 : _d.length) compare2("cou", "Coupon", o, "QAR", S);
+    }, newParts2 = function(rows) {
+      const all = rows.map((r) => ({ o: day(r[2]), p: cell(r[0]), e: cell(r[4]), v: num(r[5]) })).filter((r) => r.o && r.o.k < todayKey()), o = last(all);
+      if (!o) return;
+      const S = [four("New customers", all, () => 1, o), four("Gallon", all, (r) => +(r.p === "GALLON"), o), four("PET", all, (r) => +(r.p === "PET"), o), four("Coupon value", all, (r) => r.v, o)], [x, g, p, v] = S, by = {};
+      all.filter((r) => r.o.k === o.k).forEach((r) => {
+        var _a2;
+        by[r.e] = ((_a2 = by[r.e]) != null ? _a2 : 0) + 1;
+      });
+      PART.date.new = { ...share("new", g, p, x.day), name: "New CD " + label(o), big: full(x.day), items: [[["New customers " + o.d + " " + nice(o.m) + " "], [full(x.day), "em"]], [["Gallon "], [full(g.day), "em"]], [["PET "], [full(p.day), "em"]], [["Coupon value "], [full(v.day) + " QAR", "em"]], ...Object.entries(by).sort((a, b) => b[1] - a[1]).map(([e, k]) => [[e.replace(/^(BDM|SM) - /, "") + " "], [String(k), "em"]])] };
+      compare2("new", "New CD", o, "", S);
+    }, head2 = function() {
+      var _a2, _b, _c, _d;
+      const rep = document.body.classList.contains("rep");
+      $("h1 span").textContent = rep ? "QATARAT - " + ((_b = { pet: "PET", cou: "COUPON", new: "NEW CD" }[(_a2 = pages == null ? void 0 : pages[page]) == null ? void 0 : _a2.g]) != null ? _b : "PET, COUPON, NEW CD") + " REPORT" : titleOf(stage);
+      $("h1 span").textContent = $("h1 span").textContent.replace("QATARAT ", "");
+      document.querySelectorAll("#jump button").forEach((x) => {
+        var _a3;
+        return x.setAttribute("aria-current", rep && ((_a3 = pages == null ? void 0 : pages[page]) == null ? void 0 : _a3.g) === x.dataset.g);
+      });
+      const by = /* @__PURE__ */ new Map();
+      if (!rep) for (const [id, n] of [["pet", "PET"], ["cou", "Coupon"], ["new", "New CD"]]) {
+        const o = (_c = SUM[id]) == null ? void 0 : _c.o;
+        if (!o) continue;
+        const c = nice(o.m), t = [o.d + " " + c, "1-" + o.d + " " + c, "1-" + o.d + " " + c + " against 1-" + o.d + " " + nice(before(o).m)][stage];
+        by.set(t, [...(_d = by.get(t)) != null ? _d : [], n]);
+      }
+      $("#stage").textContent = [...by].map(([t, n]) => n.join(", ") + ": " + t).join("  |  ");
+    }, apply2 = function(id) {
+      var _a2;
+      const p = (_a2 = PART[STAGE[stage]][id]) != null ? _a2 : PART.month[id];
+      if (!p) return;
+      $(`#${id} .tag b`).textContent = named(id, p.name) + (p === PART.month[id] ? " MONTH" : "");
+      $(`#${id} .tag strong`).textContent = p.big;
+      $(`#${id} .bar`).replaceChildren(...p.bars.map(([w], n) => {
+        const c = n ? "var(--hot)" : "var(--ink)";
+        const i = document.createElement("i");
+        i.style.cssText = `width:${Math.max(0, Math.min(100, w))}%;background:${c}`;
+        return i;
+      }));
+      if (p.mark) {
+        const u = document.createElement("u");
+        u.style.left = Math.min(99, p.mark) + "%";
+        $(`#${id} .bar`).append(u);
+      }
+      $(`#${id} .meter p`).replaceChildren(...p.words.map((t) => {
+        const s = document.createElement("span");
+        s.textContent = t;
+        return s;
+      }));
+      lanes[id] = { ...lanes[id], items: p.items };
+      paint($("#" + id), stage * 3 + IDS.indexOf(id));
+      run2(id);
+      head2();
+    }, setStage2 = function(s) {
+      stage = s;
+      head2();
+      IDS.forEach((id) => {
+        var _a2;
+        const l = lanes[id];
+        (_a2 = l.anim) == null ? void 0 : _a2.cancel();
+        l.anim = null;
+        l.passed = false;
+        apply2(id);
+      });
+      setTurn(0);
+    }, nextRound2 = function() {
+      let s = stage + 1;
+      while (s < 3 && !IDS.some((id) => PART[STAGE[s]][id])) s++;
+      s < 3 ? tide2(true, () => {
+        setStage2(s);
+        IDS.forEach((id) => lively2($("#" + id)));
+      }) : reports2();
+    }, drawn2 = function(side, change) {
+      if (!FX || document.hidden) return change();
+      if (pend) pend();
+      const T = 1500, all = ["#bee4f1", "#3f9fd0", "#07609c"].map((c, i) => {
+        const e = document.createElement("div");
+        e.className = "tide " + (side ? "side" : "up");
+        e.innerHTML = water(side, c);
+        document.body.append(e);
+        const a = side ? "translate(100%,0)" : "translate(0,100%)", z = side ? "translate(-100%,-50%)" : "translate(-50%,-100%)";
+        e.style.transform = a;
+        e.animate([{ transform: a }, { transform: z }], { duration: T, delay: i * 90, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "both" });
+        return e;
+      });
+      let done = false;
+      const now = () => {
+        if (done) return;
+        done = true;
+        pend = null;
+        try {
+          change();
+        } catch (e) {
+          console.error(e);
+        }
+      };
+      pend = () => {
+        now();
+        all.forEach((e) => e.remove());
+      };
+      setTimeout(now, T / 2 + 90);
+      setTimeout(() => all.forEach((e) => e.remove()), T + 260);
+    }, tally2 = function(e) {
+      var _a2;
+      const t = e.textContent, m = t.match(/^([^\d]*)([\d,]+)(\.\d+)?(%?)$/);
+      if (!m || e.childElementCount) return;
+      const v = Number(m[2].replace(/,/g, "") + ((_a2 = m[3]) != null ? _a2 : "")), d = m[3] ? m[3].length - 1 : 0, t0 = performance.now();
+      if (!(v > 9)) return;
+      let last2 = t;
+      const step = (n) => {
+        if (e.textContent !== last2) return;
+        const k = Math.min(1, (n - t0) / 900), x = v * (1 - (1 - k) ** 3);
+        if (k >= 1) {
+          e.textContent = t;
+          return;
+        }
+        last2 = m[1] + x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + m[4];
+        e.textContent = last2;
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      setTimeout(() => {
+        if (e.textContent === last2) e.textContent = t;
+      }, 1300);
+    }, lively2 = function(box2) {
+      if (!FX) return;
+      const pop = (e, i, y = 26) => e.animate([{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: "none" }], { duration: 900, delay: 40 + i * 40, easing: "cubic-bezier(.16,.7,.3,1)", fill: "backwards" });
+      box2.querySelectorAll("tr,.cards div").forEach((e, i) => pop(e, i));
+      box2.querySelectorAll("#rep h2,.tag").forEach((e, i) => pop(e, i, 18));
+      box2.querySelectorAll(".cards strong,td.v,.tag strong").forEach(tally2);
+      box2.querySelectorAll(".bar i,.pc i").forEach((e, i) => {
+        e.style.transformOrigin = "0 50%";
+        e.animate([{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 1e3, delay: 150 + i * 60, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+      });
+    }, area2 = function() {
+      var _a2, _b;
+      const H = document.body.clientHeight, W = document.body.clientWidth, hd = $("header").offsetHeight, by = $("#by").offsetHeight ? $("#by").offsetTop : H, br = (_b = (_a2 = $("#brand")) == null ? void 0 : _a2.offsetWidth) != null ? _b : 0;
+      return { x: br, y: hd, w: Math.max(1, W - br), h: Math.max(1, by - hd) };
+    }, pool2 = function(id) {
+      const e = document.createElement("canvas");
+      e.id = id;
+      e.setAttribute("aria-hidden", "true");
+      let g;
+      try {
+        g = e.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
+      } catch (x) {
+      }
+      if (!g) return null;
+      const pr = g.createProgram();
+      for (const [ty, src] of [[g.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"], [g.FRAGMENT_SHADER, SHADER]]) {
+        const s = g.createShader(ty);
+        g.shaderSource(s, src);
+        g.compileShader(s);
+        if (!g.getShaderParameter(s, g.COMPILE_STATUS)) {
+          console.warn("water", g.getShaderInfoLog(s));
+          return null;
+        }
+        g.attachShader(pr, s);
+      }
+      g.linkProgram(pr);
+      if (!g.getProgramParameter(pr, g.LINK_STATUS)) return null;
+      g.useProgram(pr);
+      g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+      g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+      g.enableVertexAttribArray(0);
+      g.bindAttribLocation(pr, 0, "a");
+      const at = g.getAttribLocation(pr, "a");
+      g.enableVertexAttribArray(at);
+      g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
+      const U = (n) => g.getUniformLocation(pr, n), u = { R: U("R"), T: U("T"), P: U("P"), S: U("S"), K: U("K"), U: U("U"), B: U("B[0]"), L: U("L[0]") };
+      e.addEventListener("webglcontextlost", () => dry2());
+      return { e, draw(max, t, p, side, rects, light) {
+        const { x, y, w, h } = area2(), k = Math.min(1, max / w);
+        const W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
+        const at2 = [x, y, w, h].join();
+        if (e.dataset.at !== at2) {
+          e.dataset.at = at2;
+          e.style.cssText += `;left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+        }
+        if (e.width !== W || e.height !== H) {
+          e.width = W;
+          e.height = H;
+          g.viewport(0, 0, W, H);
+        }
+        g.uniform2f(u.R, w, h);
+        g.uniform1f(u.T, t);
+        g.uniform1f(u.P, p);
+        g.uniform1f(u.S, side ? 1 : 0);
+        g.uniform1f(u.K, k);
+        g.uniform1f(u.U, p < 0 ? 120 : Math.max(60, Math.min(260, h * 0.36)));
+        if (rects) {
+          g.uniform4fv(u.B, rects);
+          g.uniform1fv(u.L, light);
+        }
+        g.drawArrays(g.TRIANGLES, 0, 3);
+      } };
+    }, dry2 = function() {
+      if (!real) return;
+      setTimeout(wake2, 10 * 6e4);
+      for (const x of Object.values(real)) x.e.remove();
+      real = null;
+      document.body.classList.remove("wet");
+      seas2();
+    }, wake2 = function() {
+      if (real) return;
+      const r = { calm: pool2("calm"), big: pool2("big") };
+      if (!r.calm || !r.big) return;
+      document.querySelectorAll(".sea").forEach((e) => e.remove());
+      real = r;
+      slow = 1;
+      wet2();
+    }, wet2 = function() {
+      document.body.classList.add("wet");
+      real.big.e.style.visibility = "hidden";
+      document.body.append(real.calm.e, real.big.e);
+      setTimeout(calmLoop2, 0);
+    }, seas2 = function() {
+      const sea = () => ["", ""].map(() => {
+        const e = document.createElement("div");
+        e.className = "sea";
+        e.innerHTML = water(false, "currentColor", 44);
+        return e;
+      });
+      document.querySelectorAll("#rep,.band .top").forEach((e) => e.prepend(...sea()));
+    }, calmLoop2 = function() {
+      if (!real) return;
+      setTimeout(() => requestAnimationFrame(calmLoop2), VH() <= 200 ? 45 : 30);
+      if (document.hidden) return;
+      const A = area2(), H = A.y + A.h, r = new Float32Array(12), l = new Float32Array(3);
+      const put = document.body.classList.contains("rep") ? [[$("#rep"), $("#rep"), 0.17]] : IDS.map((id) => [$("#" + id + " .top"), $("#" + id), 0.4]).filter(([e]) => e.offsetHeight);
+      put.forEach(([e, box2, part], i) => {
+        let x = 0, y = 0;
+        for (let n = e; n && n !== document.body; n = n.offsetParent) {
+          x += n.offsetLeft;
+          y += n.offsetTop;
+        }
+        r.set([x - A.x, H - y - e.offsetHeight, e.offsetWidth, Math.min(110, e.offsetHeight * part)], i * 4);
+        const c = (box2.style.backgroundColor.match(/\d+/g) || [0, 0, 0]).map(Number);
+        l[i] = c[0] + c[1] + c[2] > 450 ? 1 : 0;
+      });
+      real.calm.draw(VH() <= 200 ? 1400 : 900, secs(), -1, 0, r, l);
+    }, tide2 = function(side, change) {
+      if (!FX || document.hidden) return change();
+      if (!real) return drawn2(side, change);
+      if (pend) pend();
+      const e = real.big.e, T = 2300, t0 = performance.now(), thinly = VH() <= 200;
+      if (thinly) side = true;
+      e.style.visibility = "visible";
+      let done = false, over = false, n = 0;
+      const now = () => {
+        if (done) return;
+        done = true;
+        try {
+          change();
+        } catch (x) {
+          console.error(x);
+        }
+      }, end = () => {
+        over = true;
+        now();
+        if (pend === end) pend = null;
+        e.style.visibility = "hidden";
+      };
+      pend = end;
+      const guard = window.WAVE ? 0 : setTimeout(end, T + 1500);
+      const frame = () => {
+        var _a2;
+        if (over) return;
+        const p = (_a2 = window.WAVE) != null ? _a2 : (performance.now() - t0) / T;
+        if (p >= 1 || !real) {
+          clearTimeout(guard);
+          const ms = (performance.now() - t0) / Math.max(1, n);
+          end();
+          if (ms > sleepy) {
+            sharp = sharp > 500 ? 480 : 320;
+            if (++slow >= 4) dry2();
+          } else {
+            slow = 0;
+            if (ms < 30 && sharp < 1100) sharp = Math.min(1100, sharp + 160);
+          }
+          return;
+        }
+        if (p >= 0.5) now();
+        n++;
+        real.big.draw(sharp, secs(), Math.max(1e-3, p), side);
+        requestAnimationFrame(frame);
+      };
+      frame();
+    }, lines2 = function() {
+      pages = null;
+      tide2(false, () => {
+        document.body.classList.remove("rep");
+        $("#next").textContent = "Show reports";
+        setStage2(0);
+        IDS.forEach((id) => lively2($("#" + id)));
+      });
+    }, reports2 = function(at = 0, still = false) {
+      const p = pagesNow2();
+      if (!p.length) return lines2();
+      pages = p;
+      page = Math.min(at, p.length - 1);
+      open2(still);
+    }, open2 = function(still = false) {
+      left = full1 = SECS[speed] + (pages[page].strip ? 0 : Math.min(5, pages[page].list.length * 0.3));
+      $("#tick i").style.width = "0";
+      const change = () => {
+        if (!pages) return;
+        document.body.classList.add("rep");
+        $("#next").textContent = "Next page";
+        draw2(pages[page]);
+        head2();
+        if (!still) lively2($("#rep"));
+      };
+      still ? change() : tide2(wave++ % 2 === 1, change);
+    }, forward2 = function() {
+      if (!pages) reports2();
+      else if (++page < pages.length) open2();
+      else lines2();
+    }, icon2 = function() {
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const g = c.getContext("2d");
+      g.fillStyle = "#110e42";
+      g.fillRect(0, 0, 256, 256);
+      g.fillStyle = "#bee4f1";
+      g.beginPath();
+      g.arc(128, 128, 104, 0, 7);
+      g.fill();
+      g.fillStyle = "#110e42";
+      g.font = "800 150px Inter, Arial, sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText("Q", 128, 134);
+      return c.toDataURL("image/png");
+    };
+    var run = run2, show = show2, execs = execs2, pet = pet2, coupon = coupon2, newcd = newcd2, watch = watch2, tableOf = tableOf2, pagesNow = pagesNow2, draw = draw2, compare = compare2, petParts = petParts2, couponDays = couponDays2, couponParts = couponParts2, newParts = newParts2, head = head2, apply = apply2, setStage = setStage2, nextRound = nextRound2, drawn = drawn2, tally = tally2, lively = lively2, area = area2, pool = pool2, dry = dry2, wake = wake2, wet = wet2, seas = seas2, calmLoop = calmLoop2, tide = tide2, lines = lines2, reports = reports2, open = open2, forward = forward2, icon = icon2;
+    const $ = (q) => document.querySelector(q), TOOL = "get_values", SERVER = "Google Sheets", EVERY = 2 * 6e4;
+    const PET = "PET", COUPON = "COUPON", NEWCD = "NEWCD";
+    const TABS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const store = { get(k, d) {
+      var _a2;
+      try {
+        return (_a2 = localStorage.getItem("board." + k)) != null ? _a2 : d;
+      } catch {
+        return d;
+      }
+    }, set(k, v) {
+      try {
+        localStorage.setItem("board." + k, v);
+      } catch {
+      }
+    } };
+    const cell = (c) => String(c != null ? c : "").trim(), num = (c) => {
+      const t = cell(c).replace(/[,\s%]/g, "");
+      return /^-?\d+(\.\d*)?$/.test(t) ? +t : 0;
+    };
+    const full = (n) => Math.round(n).toLocaleString("en-US"), pct = (a, b, d = 1) => b > 0 ? (100 * a / b).toFixed(d) + "%" : "0%";
+    const note = (t) => {
+      $("#note").textContent = t;
+    };
+    const lanes = {}, IDS = ["pet", "cou", "new"], SPEEDS = { slow: 60, normal: 90, fast: 160 };
+    let speed = SPEEDS[store.get("speed")] ? store.get("speed") : "normal", playing = true;
+    const runAll = () => Object.keys(lanes).forEach((id) => run2(id));
+    let petRows = null;
+    let cdDay = null, cdDash = null;
+    const raw = {};
+    let mcp = null, stops = [], monthNow = -1;
+    const ok = {};
+    const why = (e) => {
+      var _a2;
+      return (_a2 = { needs_reauth: "Reading the sheets", server_not_connected: "Reading the sheets", not_granted: "Allow Google Sheets for this board, then press Refresh", selection_required: "Choose which Google Sheets connection to use" }[e == null ? void 0 : e.code]) != null ? _a2 : "Sheet not reached, trying again by itself";
+    };
+    setInterval(() => {
+      if (mcp && NOW().getMonth() !== monthNow) watch2();
+    }, 6e4);
+    const words = () => {
+      $("#play").textContent = playing ? "Pause" : "Go on";
+      $("#speed").textContent = "Speed: " + speed;
+    };
+    $("#play").onclick = () => {
+      playing = !playing;
+      words();
+      Object.values(lanes).forEach((l) => {
+        var _a2, _b;
+        return playing ? (_a2 = l.anim) == null ? void 0 : _a2.play() : (_b = l.anim) == null ? void 0 : _b.pause();
+      });
+    };
+    $("#speed").onclick = () => {
+      const k = Object.keys(SPEEDS);
+      speed = k[(k.indexOf(speed) + 1) % 3];
+      store.set("speed", speed);
+      words();
+      runAll();
+    };
+    $("#now").onclick = async () => {
+      if (!mcp) return;
+      note("Reading your sheets");
+      try {
+        await mcp.invalidate();
+      } catch {
+        watch2();
+      }
+    };
+    words();
+    lanes.pet = { items: [[["Reading your PET sheet"]]] };
+    lanes.cou = { items: [[["Reading your coupon sheet"]]] };
+    lanes.new = { items: [[["Reading your new CD sheet"]]] };
+    runAll();
+    (_a = document.fonts) == null ? void 0 : _a.ready.then(runAll);
+    let wait;
+    addEventListener("resize", () => {
+      clearTimeout(wait);
+      wait = setTimeout(runAll, 200);
+    });
+    const clean = (c) => cell(c).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D★]/gu, "").replace(/\s+/g, " ").trim(), low = (c) => clean(c).toLowerCase(), short = (c) => clean(c).replace(/^(BDM|SM) - /, "");
+    const n0 = (T, r, w, add) => num(T.get(r, w, add)), pc = (a, b) => b > 0 ? pct(a, b) : "-";
+    const kpi = (g, t, sub, list) => ({ g, t, sub, cards: list.filter((x) => x && x[1] !== "" && x[1] !== void 0) });
+    const tab = (g, t, sub, cols, rows, o = {}) => {
+      var _a2, _b, _c;
+      return { g, t, sub, cols, rows, v: (_a2 = o.v) != null ? _a2 : 1, p: (_b = o.p) != null ? _b : -1, sum: o.sum, s: (_c = o.s) != null ? _c : (() => ""), best: o.best ? new Map(rows.map((r) => [r, num(r[o.v]) > 0 ? 1 + rows.filter((x) => num(x[o.v]) > num(r[o.v])).length : 9])) : null };
+    };
+    const dated = (id, t) => () => {
+      const { o, unit, list } = SUM[id];
+      return kpi(id, t + " current date report", o.d + " " + nice(o.m) + " " + o.y, list.map((x) => [x.name, full(x.day), x === list[0] ? unit : ""]));
+    };
+    const versus = (id, t) => () => {
+      const { o, list } = SUM[id], c = nice(o.m), p = nice(before(o).m);
+      return tab(id, t + " - " + nice(o.m).toUpperCase() + " VS " + nice(before(o).m).toUpperCase(), "same date, " + c + " and " + p, ["Report", o.d + " " + c, o.d + " " + p, "Change", "1-" + o.d + " " + c, "1-" + o.d + " " + p, "Change so far"], list.map((x) => [x.name, full(x.day), full(x.dayBefore), turnOf(x.day, x.dayBefore), full(x.sofar), full(x.sofarBefore), turnOf(x.sofar, x.sofarBefore)]), { v: 4, s: (r) => "against " + r[5] + " " + r[6] });
+    };
+    const together = () => tab("all", "PET, Coupon and New CD together", "New CD is the day before", ["Report", "Date", "That day", "Same date last month", "Change", "Month so far", "Last month so far", "Change so far"], [["pet", "PET sales QAR"], ["cou", "Coupon sales QAR"], ["new", "New customers"]].filter(([id]) => SUM[id]).map(([id, n]) => {
+      const { o, list: [x] } = SUM[id];
+      return [n, o.d + " " + nice(o.m), full(x.day), full(x.dayBefore), turnOf(x.day, x.dayBefore), full(x.sofar), full(x.sofarBefore), turnOf(x.sofar, x.sofarBefore)];
+    }), { v: 5 });
+    const REPORTS = [
+      together,
+      dated("pet", "PET"),
+      () => {
+        var _a2, _b, _c, _d, _e, _f;
+        const a = raw.act, top = a.findIndex((r) => r.some((c) => cell(c).includes("OVERALL TARGET"))), U = (w) => num(a[top + 1][a[top].findIndex((c) => cell(c).includes(w) && !cell(c).includes("%"))]), t = U("OVERALL TARGET"), x = U("ACTUAL ACHIEVED"), g = U("GROSS"), all = a.slice(0, 8).flat().join(" "), cash = num(((_a2 = all.match(/Cash ([\d,]+)/)) != null ? _a2 : [])[1]), credit = num(((_b = all.match(/Credit ([\d,]+)/)) != null ? _b : [])[1]);
+        raw.upTo = (_d = ((_c = all.match(/Data up to (\S+)/)) != null ? _c : [])[1]) != null ? _d : "";
+        raw.pm = (_f = ((_e = all.match(/Month:\s*([A-Za-z]+)/)) != null ? _e : [])[1]) != null ? _f : "";
+        return kpi("pet", "PET actual sale", raw.pm + ", up to " + raw.upTo, [["Actual achieved", full(x), pc(x, t) + " of target"], ["Target", full(t), "Balance " + full(t - x)], ["Gross sales", full(g), "before FOC and rebate"], ["Cash", full(cash), pc(cash, g)], ["Credit", full(credit), pc(credit, g)], ["FOC value", full(U("FOC")), pc(U("FOC"), g) + " of sales"], ["Rebate and tax", full(U("REBATE")), pc(U("REBATE"), g) + " of sales"]]);
+      },
+      versus("pet", "PET"),
+      () => {
+        const T = tableOf2(raw.act, "product group", "month target"), f = (r) => {
+          const t = n0(T, r, "month target"), x = n0(T, r, "actual achieved");
+          return [clean(r[0]), full(t), full(n0(T, r, "gross")), full(n0(T, r, "foc")), full(n0(T, r, "rebate")), full(x), pc(x, t), full(Math.max(0, t - x))];
+        };
+        return tab("pet", "PET actual sale by product", raw.pm, ["Product", "Target", "Gross sales", "FOC", "Rebate", "Actual", "Target %", "Balance"], T.rows.map(f), { v: 5, p: 6, sum: T.sum && f(T.sum), s: (r) => r[6] === "-" ? "no target" : r[6] + " of " + r[1] });
+      },
+      () => {
+        const T = tableOf2(raw.act, "executive", "month target"), f = (r) => {
+          const t = n0(T, r, "month target"), x = n0(T, r, "actual achieved");
+          return [short(r[0]), full(t), full(n0(T, r, "cash")), full(n0(T, r, "credit")), full(n0(T, r, "foc")), full(x), pc(x, t), full(Math.max(0, t - x))];
+        };
+        return tab("pet", "PET actual sale by executive", raw.pm, ["Executive", "Target", "Cash", "Credit", "FOC", "Actual", "Target %", "Balance"], T.rows.map(f), { v: 5, p: 6, sum: T.sum && [...f(T.sum).slice(0, 6), T.get(T.sum, "actual %"), full(n0(T, T.sum, "balance"))], s: (r) => r[6] === "-" ? "no target" : r[6] + " of " + r[1] });
+      },
+      () => {
+        const T = tableOf2(raw.act, "month", "qatarat target"), f = (r) => {
+          const t = n0(T, r, "total target"), x = n0(T, r, "total actual");
+          return [clean(r[0]).replace(/\s*\(.*/, ""), full(n0(T, r, "qatarat actual")), full(n0(T, r, "private label actual")), full(n0(T, r, "csd actual")), full(t), full(x), pc(x, t)];
+        };
+        return tab("pet", "PET month by month", "actual after FOC and rebate", ["Month", "Qatarat", "Private label", "Cans", "Target", "Actual", "Target %"], T.rows.map(f).filter((r) => num(r[5]) > 0), { v: 5, p: 6, s: (r) => r[6] === "-" ? "no target" : r[6] + " of " + r[4] });
+      },
+      () => {
+        const d = raw.day, at = (w) => {
+          var _a2, _b;
+          const i = d.findIndex((r) => r.some((c) => low(c).startsWith(w))), k = i < 0 ? -1 : d[i].findIndex((c) => low(c).startsWith(w));
+          return i < 0 ? ["", ""] : [cell((_a2 = d[i + 1]) == null ? void 0 : _a2[k]), clean((_b = d[i + 3]) == null ? void 0 : _b[k])];
+        }, q = (v) => v === "" ? void 0 : /%/.test(v) ? v : full(num(v));
+        raw.date = clean(cell(d[1][0]).split("|")[0]).toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+        return kpi("pet", "PET daily report", raw.date, [["Sales of the day", q(at("value today")[0]), "Qty " + q(at("qty today")[0])], ["Target of the day", q(at("target today")[0]), at("achieved %")[0] + " achieved"], ["Needed per day", q(at("needed per day")[0]), at("needed per day")[1]], ["Month so far", q(at("month so far")[0]), at("month achieved")[0] + " of target"], ["Month-end forecast", q(at("month-end forecast")[0]), at("forecast vs target")[0] + " of target"], ["Customers served", q(at("customers served")[0]), "that day"], ["Missed regular customers", q(at("missed regular")[0]), "to call"]]);
+      },
+      () => {
+        const T = tableOf2(raw.day, "executive", "qty today"), f = (r) => [short(r[0]), full(n0(T, r, "qty today")), full(n0(T, r, "value today")), full(n0(T, r, "target today (exec")), T.get(r, "% of executive") || "-", full(n0(T, r, "month so far")), T.get(r, "month %") || "-", full(n0(T, r, "needed per day"))];
+        return tab("pet", "PET executives, daily", raw.date, ["Executive", "Qty", "Sales of the day", "Target of the day", "Day %", "Month so far", "Month %", "Needed per day"], T.rows.map(f), { v: 2, p: 4, sum: T.sum && f(T.sum), s: (r) => num(r[3]) ? r[4] + " of " + r[3] : "Qty " + r[1] });
+      },
+      () => {
+        const T = tableOf2(raw.day, "executive", "week 1"), W = T.head.map((c, i) => [i, clean(c)]).filter((x) => /^Week \d/.test(x[1])), f = (r) => [short(r[0]), ...W.map(([i]) => full(num(r[i]))), full(n0(T, r, "month so far"))];
+        return tab("pet", "PET week by week", raw.pm, ["Executive", ...W.map((x) => x[1]), "Month"], T.rows.map(f), { v: W.length + 1, sum: T.sum && f(T.sum), s: (r) => "Weeks " + r.slice(1, -1).filter((x) => x !== "0").join(", ") });
+      },
+      () => {
+        const T = tableOf2(raw.day, "customer type", "sales today"), f = (r) => [clean(r[0]), full(n0(T, r, "sales today")), full(n0(T, r, "customers today")), full(n0(T, r, "sales month")), T.get(r, "% of month")];
+        return tab("pet", "PET by customer type", raw.pm, ["Type", "Sales of the day", "Customers", "Month sales", "% of month"], T.rows.map(f).filter((r) => num(r[3])), { v: 3, p: 4, sum: T.sum && f(T.sum), s: (r) => r[4] + " of month" });
+      },
+      () => {
+        const T = tableOf2(raw.day, "compared with", "date", 0, /^Change %/), rows = T.rows.map((r) => [clean(r[0]).replace(/^OVERALL: ./, (x) => x.slice(-1).toUpperCase()), T.get(r, "date"), full(n0(T, r, "sales")), full(n0(T, r, "qty")), T.get(r, "change") || "-"]).filter((r) => r[2] !== "0");
+        return tab("pet", "PET today and before", raw.date, ["Compared with", "Date", "Sales", "Qty", "Change"], rows, { v: 2, s: (r) => r[1] + (r[4] === "-" ? "" : ", " + r[4]) });
+      },
+      () => {
+        var _a2;
+        const f = raw.foc, i = f.findIndex((r) => /^FREE QTY/.test(cell(r[0]))), list = f[i].map((c, k) => [clean(c), k]).filter((x) => x[0]).map(([c, k]) => [c.replace(/\s*\(QAR\)/i, "").replace(/\s*—\s*/g, ", ").toLowerCase().replace(/^./, (x) => x.toUpperCase()).replace(/, ([a-z]+)$/, (x, w) => ", " + (w === "this" ? w : w[0].toUpperCase() + w.slice(1))).replace(/^Free (qty|cost), /, "Free $1, "), cell(f[i + 1][k]), clean(f[i + 2][k])]);
+        return kpi("pet", "FOC report", ((_a2 = clean(f[1][0]).match(/Data up to \S+/)) != null ? _a2 : [""])[0], list);
+      },
+      () => {
+        const f = raw.foc, i2 = f.findIndex((r) => /^2\./.test(cell(r[0]))), Q = tableOf2(f.slice(0, i2), "executive", "jan", 0, void 0, 6), C = tableOf2(f.slice(i2), "executive", "jan", 0, void 0, 6), mon = TABS[raw.m].toLowerCase(), cost = (n) => C.rows.find((r) => r[0] === n), row = (r, c) => [short(r[0]), full(n0(Q, r, mon)), full(n0(C, c, mon)), full(n0(Q, r, "year total")), full(n0(C, c, "year total")), Q.get(r, "% of all")];
+        return tab("pet", "FOC by executive", "free quantity and its cost", ["Executive", "This month qty", "This month QAR", "Year qty", "Year QAR", "% of free"], Q.rows.map((r) => row(r, cost(r[0]))), { v: 4, p: 5, sum: Q.sum && row(Q.sum, C.sum), s: (r) => "Year qty " + r[3] + ", this month " + r[1] });
+      },
+      () => {
+        const T = tableOf2(raw.foc, "item", "jan", 0, void 0, 9), mon = TABS[raw.m].toLowerCase(), f = (r) => [clean(r[0]), full(n0(T, r, mon)), full(n0(T, r, "year total")), full(n0(T, r, "year cost")), T.get(r, "price per")];
+        return tab("pet", "FOC by item", "free quantity this year", ["Item", "This month qty", "Year qty", "Year QAR", "Price"], T.rows.map(f), { v: 2, sum: T.sum && f(T.sum), s: (r) => "QAR " + r[3] + ", this month " + r[1] });
+      },
+      () => {
+        const f = raw.foc, i2 = f.findIndex((r) => /^2\./.test(cell(r[0]))), Q = tableOf2(f.slice(0, i2), "executive", "jan", 0, void 0, 6), C = tableOf2(f.slice(i2), "executive", "jan", 0, void 0, 6);
+        return tab("pet", "FOC month by month", "all executives", ["Month", "Free qty", "Cost QAR"], TABS.slice(0, raw.m + 1).map((m) => [m, full(n0(Q, Q.sum, m.toLowerCase())), full(n0(C, C.sum, m.toLowerCase()))]), { v: 2, s: (r) => "Qty " + r[1] });
+      },
+      dated("cou", "Coupon"),
+      () => {
+        const c = raw.cou, U = (w) => {
+          var _a2, _b, _c;
+          for (let i = 0; i < 20; i++) {
+            const k = ((_a2 = c[i]) != null ? _a2 : []).findIndex((x) => cell(x) === w);
+            if (k >= 0) return [num((_b = c[i + 1]) == null ? void 0 : _b[k]), clean((_c = c[i + 3]) == null ? void 0 : _c[k])];
+          }
+          return [0, ""];
+        }, mon = TABS[raw.m];
+        raw.cm = mon[0] + mon.slice(1).toLowerCase();
+        const X = (l, w) => [l, full(U(w)[0]), U(w)[1]];
+        return kpi("cou", "Coupon sales report", raw.cm, [X("Total sales", "OVERALL SALES (QAR)"), X("Cash", "CASH SALES (QAR)"), X("Credit", "CREDIT SALES (QAR)"), X("New sales", "NEW SALES (QAR)"), X("Renewal sales", "RENEWAL SALES (QAR)"), X("Drivers sales", "DRIVERS SALES"), X("Executives sales", "EXECUTIVES SALES"), X("Discount given", "DISCOUNT GIVEN")]);
+      },
+      versus("cou", "Coupon"),
+      () => {
+        const T = tableOf2(raw.cou, "coupon", "status", 1), f = (r) => [clean(r[1]), full(n0(T, r, "new books")), full(n0(T, r, "renewal books")), full(n0(T, r, "total books")), full(n0(T, r, "cash (")), full(n0(T, r, "credit (")), full(n0(T, r, "total (")), T.get(r, "total (", 1)];
+        return tab("cou", "Coupon books", raw.cm + "  |  best 3 by sales", ["Coupon", "New books", "Renewal books", "All books", "Cash", "Credit", "Sales", "% of sales"], T.rows.map(f).filter((r) => num(r[6])), { v: 6, p: 7, best: true, sum: T.sum && f(T.sum), s: (r) => r[3] + " books, " + r[7] });
+      },
+      ...[["Coupon by executive", "executive", "status", "Executive"], ["Coupon by route", "route", "driver now", "Route"]].map(([t, a, b, h]) => () => {
+        var _a2;
+        const T = tableOf2(raw.cou, a, b, 1, void 0, 30), total = num((_a2 = T.sum) == null ? void 0 : _a2[T.col("total (")]), f = (r) => {
+          const v = n0(T, r, "total (");
+          return [clean(r[1]) + (a === "route" ? " " + clean(r[2]) : ""), full(n0(T, r, "new (")), full(n0(T, r, "renewal (")), full(n0(T, r, "total books")), full(n0(T, r, "cash (")), full(n0(T, r, "credit (")), full(v), pc(v, total)];
+        };
+        return tab("cou", t, raw.cm + (a === "route" ? "  |  route order, best 3 by sales" : "  |  best 3 by sales"), [h, "New", "Renewal", "Books", "Cash", "Credit", "Sales", "Share"], T.rows.map(f).filter((r) => num(r[6])).sort((x, y) => a === "route" ? x[0].localeCompare(y[0], "en", { numeric: true }) : num(y[6]) - num(x[6])), { v: 6, p: 7, best: true, sum: T.sum && f(T.sum), s: (r) => r[3] + " books, " + r[7] });
+      }),
+      () => {
+        const T = tableOf2(raw.cou, "week", "dates", 1, void 0, 0), D = ["sat", "sun", "mon", "tue", "wed", "thu"], f = (r) => [clean(r[1]).toLowerCase().replace(/^./, (c) => c.toUpperCase()), clean(r[2]), ...D.map((d) => full(n0(T, r, d))), full(n0(T, r, "total ("))];
+        return tab("cou", "Coupon week by week", raw.cm, ["Week", "Dates", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Sales"], T.rows.map(f), { v: 8, s: (r) => r[1] });
+      },
+      () => {
+        const T = tableOf2(raw.cou, "day", "date", 1);
+        return tab("cou", "Coupon day by day", raw.cm, ["Day", "Books", "New", "Renewal", "Cash", "Credit", "Sales"], T.rows.map((r) => [clean(r[2]), full(n0(T, r, "total books")), full(n0(T, r, "new (")), full(n0(T, r, "renewal (")), full(n0(T, r, "cash (")), full(n0(T, r, "credit (")), full(n0(T, r, "total ("))]).filter((r) => num(r[6])), { v: 6, s: (r) => r[1] + " books, cash " + r[4] });
+      },
+      () => {
+        const T = tableOf2(raw.cou, "month", "vs last month", 1);
+        return tab("cou", "Coupon month by month", "this year", ["Month", "Books", "New", "Renewal", "Cash", "Credit", "Sales", "Change"], T.rows.map((r) => [clean(r[1]), full(n0(T, r, "total books")), full(n0(T, r, "new (")), full(n0(T, r, "renewal (")), full(n0(T, r, "cash (")), full(n0(T, r, "credit (")), full(n0(T, r, "total (")), T.get(r, "vs last") || "-"]).filter((r) => num(r[6])), { v: 6, s: (r) => r[1] + " books " + (r[7] === "-" ? "" : r[7]) });
+      },
+      dated("new", "New CD"),
+      () => {
+        var _a2, _b;
+        const d = raw.dash, i = d.findIndex((r) => cell(r[1]) === "TOTAL NEW CUSTOMERS"), T = tableOf2(d, "target group", "target", 13), g = (n) => n.toLowerCase().replace(/^./, (c) => c.toUpperCase()).replace("(qar)", "(QAR)").replace("Pet", "PET").replace("cust.", "customer");
+        raw.nm = (_b = ((_a2 = d.slice(0, 5).flat().join(" ").match(/\d\d-([A-Z][a-z]{2})-/)) != null ? _a2 : [])[1]) != null ? _b : "";
+        return kpi("new", "New CD report", raw.nm, [...d[i].map((c, k) => [g(cell(c)), cell(d[i + 1][k]), ""]).filter((x) => x[0]), T.sum && ["Target achieved", cell(T.sum[16]), cell(T.sum[15]) + " of " + cell(T.sum[14])]]);
+      },
+      versus("new", "New CD"),
+      () => {
+        const T = tableOf2(raw.cd, "name", "salesman type", 0, /COUPON WISE/i, 1), f = (r) => [short(r[0]), clean(r[1]).toLowerCase().replace(/^./, (c) => c.toUpperCase()).replace("Cs", "CS"), full(n0(T, r, "gallon")), full(n0(T, r, "pet")), full(n0(T, r, "coupon value")), full(num(r[T.head.findIndex((c) => low(c) === "target")])), full(n0(T, r, "total new")), /%/.test(T.get(r, "achieved %")) ? T.get(r, "achieved %") : "-"], all = T.rows.find((r) => /TOTAL$/.test(clean(r[0])));
+        return tab("new", "New CD by name", raw.nm + "  |  best 3 by new customers", ["Name", "Type", "Gallon", "PET", "Coupon QAR", "Target", "New customers", "Target %"], T.rows.filter((r) => /^(IN)?ACTIVE$/.test(cell(r[2]))).map(f), { v: 6, p: 7, best: true, sum: all && ["TOTAL", ...f(all).slice(1)], s: (r) => r[7] === "-" ? r[1] : r[7] + " of " + r[5] });
+      },
+      () => {
+        const T = tableOf2(raw.dash, "target group", "target", 13, /TOTAL$/);
+        return tab("new", "New CD target groups", raw.nm, ["Group", "Target", "Achieved", "Target %"], T.rows.map((r) => [clean(r[13]).replace(/^[+ ]+/, "").replace(/\s*\(.*/, "").replace(/\s+names?$/i, ""), cell(r[14]), cell(r[15]), cell(r[16])]), { v: 2, p: 3, sum: T.sum && ["TOTAL", cell(T.sum[14]), cell(T.sum[15]), cell(T.sum[16])], s: (r) => r[3] + " of " + r[1] });
+      },
+      () => {
+        const T = tableOf2(raw.cd, "category", "new cust"), f = (r) => [clean(r[0]), cell(r[T.col("new cust")]), T.get(r, "% cust"), full(n0(T, r, "value")), T.get(r, "% value")];
+        return tab("new", "New CD by customer type", raw.nm, ["Type", "New customers", "% of customers", "Coupon QAR", "% of value"], T.rows.map(f), { v: 1, p: 2, sum: T.sum && f(T.sum), s: (r) => r[2] + ", QAR " + r[3] });
+      },
+      () => {
+        const T = tableOf2(raw.dash, "type", "new cust", 13, void 0, 0);
+        return tab("new", "New CD, who brought them", raw.nm, ["Group", "New customers", "Coupon QAR"], T.rows.map((r) => [clean(r[13]).replace("CS", "CUSTOMER SUPPORT"), cell(r[15]), cell(r[16])]), { v: 1, s: (r) => "QAR " + r[2] });
+      },
+      () => {
+        const d = raw.cd, pick = (w) => d.filter((r) => /COUPONS$/.test(clean(r[0])) && cell(r[1]).startsWith(w)), q = pick("QTY"), v = pick("VALUE"), name = (r) => clean(r[0]).replace(/COUPONS/, "coupons").replace(/^ALL/, "All"), rows = q.map((r) => {
+          var _a2;
+          return [name(r), full(num(r[4])), full(num((_a2 = v.find((x) => cell(x[0]) === cell(r[0]))) == null ? void 0 : _a2[4]))];
+        });
+        return tab("new", "New CD coupons bought", raw.nm + "  |  best 3 by books", ["Coupon", "Books", "QAR"], rows.filter((r) => !/^All/.test(r[0]) && num(r[1])), { v: 1, best: true, sum: rows.find((r) => /^All/.test(r[0])), s: (r) => "QAR " + r[2] });
+      },
+      () => {
+        const d = raw.cd, h = d.findIndex((r) => cell(r[0]) === "NAME"), tot = d[h + 1];
+        return tab("new", "New CD day by day", raw.nm, ["Day", "New customers"], d[h].map((c, i) => [c, i]).filter(([c, i]) => /^\d\d$/.test(cell(c)) && num(tot[i])).map(([c, i]) => [clean(d[h - 1][i]) + " " + +cell(c) + " " + raw.nm, full(num(tot[i]))]), { v: 1 });
+      }
+    ];
+    const el = (tag, text, cls) => {
+      const e = document.createElement(tag);
+      if (text !== void 0) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+    const ICONS = { "pet": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M9.6 1.5h4.8v2.6H9.6z"/><path d="M9.8 5h4.4c.2 1.6 2.6 2.6 2.6 5.4V20a2.4 2.4 0 0 1-2.4 2.4H9.6A2.4 2.4 0 0 1 7.2 20v-9.6C7.2 7.600 9.600 6.600 9.800 5z"/><path d="M7.200 12h9.600v5H7.200z" fill="var(--box)"/><path d="M12 12.700c1 1.300 1.500 1.900 1.500 2.500a1.500 1.500 0 0 1-3 0c0-.600.5-1.200 1.500-2.500z"/></svg>', "cou": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M2 6.500A1.500 1.500 0 0 1 3.500 5h17A1.500 1.500 0 0 1 22 6.500V10a2 2 0 0 0 0 4v3.500a1.500 1.500 0 0 1-1.500 1.500h-17A1.500 1.500 0 0 1 2 17.500V14a2 2 0 0 0 0-4z"/><path d="M8 7v2m0 2v2m0 2v2" stroke="var(--box)" stroke-width="1.600"/><path d="M11.500 9.500h7m-7 4.500h5" stroke="var(--box)" stroke-width="1.800"/></svg>', "new": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="9.500" cy="7.500" r="4.500"/><path d="M1.500 21c0-4.700 3.500-7.500 8-7.500s8 2.800 8 7.500z"/><path d="M19 6v7m-3.500-3.500h7" stroke="currentColor" stroke-width="2.600"/></svg>', "all": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M12 1.500c4.500 5.500 7 8.900 7 12.500a7 7 0 0 1-14 0c0-3.600 2.500-7 7-12.500z"/><path d="M8.500 14.500a3.600 3.600 0 0 0 3 3.400" stroke="var(--box)" stroke-width="1.800" fill="none"/></svg>', "gift": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M2.500 7h19v4.500h-19zM4 13h16v9H4z"/><path d="M12 7v15M12 7C9 7 6.500 5.600 7.200 3.600 8 1.600 11 3 12 7zm0 0c3 0 5.500-1.400 4.800-3.400C16 1.600 13 3 12 7z" stroke="var(--box)" stroke-width="1.700"/></svg>', "truck": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M1 5h13v12H1zM15 9h4.500L23 13v4h-8z"/><circle cx="6" cy="18" r="2.800" stroke="var(--box)" stroke-width="1.500"/><circle cx="18" cy="18" r="2.800" stroke="var(--box)" stroke-width="1.500"/></svg>', "man": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M3 22c0-5.200 4-8.300 9-8.300s9 3.100 9 8.300z"/></svg>', "cal": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M3 4.500h18V22H3z"/><path d="M7.500 2v4.500m9-4.500v4.500" stroke="currentColor" stroke-width="2.400"/><path d="M5.500 10h13M7 13.500h2.500m1.300 0h2.500m1.300 0h2.500M7 17.500h2.500m1.300 0h2.500" stroke="var(--box)" stroke-width="2"/></svg>', "vs": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M3 13h5v9H3zM10 8h5v14h-5zM17 2h5v20h-5z"/></svg>', "goal": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.500" fill="var(--box)"/><circle cx="12" cy="12" r="3.300"/></svg>', "book": '<svg viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M2 4c4-1.200 7-.700 9.300 1v15.500C9 19 6 18.600 2 19.800zM22 4c-4-1.200-7-.700-9.300 1v15.500c2.300-1.500 5.300-1.900 9.300-.700z"/></svg>' };
+    const iconOf = (p) => ICONS[/^FOC/.test(p.t) ? "gift" : /route/.test(p.t) ? "truck" : /VS/.test(p.t) ? "vs" : /target/.test(p.t) ? "goal" : /executive|by name|who|type/.test(p.t) ? "man" : /day|week|month|daily|date|before/.test(p.t) ? "cal" : /books|bought/.test(p.t) ? "book" : p.g];
+    const medal = (n) => {
+      const e = el("span");
+      e.innerHTML = `<svg viewBox="0 0 24 30" role="img" aria-label="Number ${n}"><path fill="#07609c" d="M5 0h6l3 11H8zM13 0h6l-3 11h-6z"/><circle cx="12" cy="19" r="10" fill="#110e42"/><circle cx="12" cy="19" r="8" fill="none" stroke="#fff" stroke-width="1"/><text x="12" y="23.6" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${n}</text></svg>`;
+      return e.firstChild;
+    };
+    const day = (t) => {
+      var _a2;
+      const [, d, n, y] = (_a2 = cell(t).match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/)) != null ? _a2 : [], i = TABS.indexOf((n != null ? n : "").toUpperCase());
+      return i < 0 ? null : { d: +d, m: i, y: +y, k: +y * 1e4 + i * 100 + +d };
+    };
+    const named = (id, t) => {
+      const n = { pet: "PET", cou: "COUPON", new: "NEW CD" }[id];
+      return n + " - " + t.toUpperCase().replace(n, "").trim();
+    };
+    const nice = (i) => TABS[i][0] + TABS[i].slice(1).toLowerCase(), before = (o) => o.m ? { m: o.m - 1, y: o.y } : { m: 11, y: o.y - 1 };
+    const todayKey = () => {
+      const n = NOW();
+      return n.getFullYear() * 1e4 + n.getMonth() * 100 + n.getDate();
+    };
+    const label = (o) => o.d + " " + nice(o.m);
+    const turnOf = (a, b) => b > 0 ? a === b ? "same" : (a > b ? "▲ " : "▼ ") + (100 * Math.abs(a - b) / b).toFixed(1) + "%" : "-";
+    const TINT = { pet: ["#ffefc2", "#ff8cc8"], cou: ["#2e8bff", "#ff7b3a"], new: ["#ffd84a", "#7fe3f2"] };
+    const share = (id, a, c, all) => ({ bars: [[all ? 100 * a.day / all : 0, TINT[id][0]], [all ? 100 * c.day / all : 0, TINT[id][1]]], words: [a.name + " " + full(a.day) + " (" + pct(a.day, all, 0) + ")", c.name + " " + full(c.day) + " (" + pct(c.day, all, 0) + ")"] });
+    const PART = { date: {}, month: {}, comp: {} };
+    const LOOKS = [
+      ["#110e42", "#1f1b63", "#ffffff", "#bee4f1", "#cdd6ff"],
+      ["#ffffff", "#dff1f9", "#110e42", "#07609c", "#3a3866"],
+      ["#07609c", "#054a7a", "#ffffff", "#d4f59a", "#d8eefa"],
+      ["#ffffff", "#e4e8fb", "#110e42", "#1f3591", "#3a3866"],
+      ["#bee4f1", "#e3f4fa", "#110e42", "#07609c", "#2c2a5e"],
+      ["#ffffff", "#dff1f9", "#110e42", "#1f3591", "#3a3866"],
+      ["#1f3591", "#16276f", "#ffffff", "#d4f59a", "#d3dcff"],
+      ["#ffffff", "#bee4f1", "#110e42", "#07609c", "#2c2a5e"]
+    ];
+    const paint = (e, i) => {
+      const [bg, box2, ink, hot, dim] = LOOKS[i % LOOKS.length];
+      e.style.background = bg;
+      for (const [k, v] of Object.entries({ box: box2, ink, hot, dim })) e.style.setProperty("--" + k, v);
+    };
+    const SUM = {};
+    const four = (name, all, val, o) => {
+      const p = before(o), sum = (f) => all.filter(f).reduce((t, r) => t + val(r), 0), cur = (r) => r.o.m === o.m && r.o.y === o.y, old = (r) => r.o.m === p.m && r.o.y === p.y;
+      return { name, day: sum((r) => cur(r) && r.o.d === o.d), dayBefore: sum((r) => old(r) && r.o.d === o.d), sofar: sum((r) => cur(r) && r.o.d <= o.d), sofarBefore: sum((r) => old(r) && r.o.d <= o.d) };
+    };
+    const last = (all) => all.reduce((x, r) => r.o.k <= todayKey() && (!x || r.o.k > x.k) ? r.o : x, null);
+    let petDays = [], petDaily = null;
+    const couRows = {};
+    const STAGE = ["date", "month", "comp"];
+    let stage = 0;
+    const titleOf = (s) => {
+      const m = NOW().getMonth(), M = TABS[m], P = TABS[(m + 11) % 12];
+      return "QATARAT - " + ["TODAY", M + " MONTH", M + " VS " + P][s];
+    };
+    let turn = 0, pages = null, page = 0, left = 0, full1 = 0, seenAt = performance.now();
+    const SECS = { slow: 13, normal: 9, fast: 6 }, isOne = () => document.body.classList.contains("one") && VH() <= 200;
+    const crest = (() => {
+      const p = [];
+      for (let x = 0; x <= 200; x += 2) p.push([x, 10 + 5 * Math.sin(x * Math.PI / 25) + 2 * Math.sin(x * Math.PI / 12.5)]);
+      return p;
+    })();
+    const water = (side, color, tall = 140) => {
+      const up = crest.map(([x, y]) => [x, y]), down = crest.map(([x, y]) => [x, 140 - y]).reverse(), pts = [...up, ...down].map(([x, y]) => (side ? [y, x] : [x, y]).map((n) => n.toFixed(1)).join(" "));
+      return `<svg viewBox="${side ? "0 0 140 200" : "0 0 200 " + tall}" preserveAspectRatio="none" aria-hidden="true"><path fill="${color}" d="M${pts.join("L")}Z"/></svg>`;
+    };
+    const FX = store.get("fx", "on") !== "off" && !!document.body.animate;
+    let pend = null, wave = 0;
+    if (FX) {
+      const b = document.createElement("div");
+      b.id = "bubbles";
+      b.setAttribute("aria-hidden", "true");
+      [[4, 26, 17], [13, 12, 11], [24, 38, 21], [38, 16, 13], [51, 22, 18], [63, 10, 10], [72, 44, 24], [84, 18, 14], [93, 30, 19]].forEach(([x, w, s], i) => {
+        const e = document.createElement("i");
+        e.style.cssText = `left:${x}%;width:${w}px;height:${w}px;animation-duration:${s}s;animation-delay:-${i * 3.7}s`;
+        b.append(e);
+      });
+      document.body.append(b);
+    }
+    const SHADER = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R; uniform float T, P, S, K, U; uniform vec4 B[3]; uniform float L[3];
+float h1(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+vec2 h2(vec2 p){float a=h1(p);return vec2(a,h1(p+a*7.+3.1));}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return v;}
+float cell(vec2 p){vec2 i=floor(p),f=fract(p);float d=1.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=h2(i+g);o=.5+.38*sin(T*.9+6.28*o);d=min(d,length(g+o-f));}return d;}
+float light(vec2 p,float t){vec2 w=vec2(fb(p*.7+t*.12),fb(p*.7-t*.1+9.));p+=w*1.5;float a=abs(ns(p*1.5+vec2(t*.22,t*.1))-.5),b=abs(ns(p*2.1-vec2(t*.17,t*.2)+5.)-.5);return pow(1.-min(1.,a*2.6),7.)*.75+pow(1.-min(1.,b*2.8),8.)*.55;}
+float swell(float x,float t,float k){float a=sin(x*1.3+t*1.1)*.5+sin(x*2.9-t*1.5+1.)*.24+sin(x*5.3+t*2.3+k)*.11;return a+(ns(vec2(x*3.+k,t*.9))-.5)*.35;}
+vec3 body(vec2 u,float dep,float t){   // colour under the surface; dep in screen units
+  float d=1.-exp(-dep*1.25);vec3 c=mix(vec3(.28,.72,.86),vec3(.02,.27,.50),d);c=mix(c,vec3(.03,.10,.29),smoothstep(1.2,3.6,dep));
+  float ray=fb(vec2(u.x*1.7+u.y*.55+t*.05,t*.16))*fb(vec2(u.x*3.9+u.y*1.1-t*.07,t*.2+4.));c+=vec3(.42,.62,.62)*ray*exp(-dep*.55)*1.0;
+  c+=vec3(.55,.85,.88)*light(u*1.5,t)*mix(.42,.10,d);return c;}
+vec3 bubs(vec2 u,float t,float n){vec3 c=vec3(0.);for(int k=0;k<3;k++){float s=2.2+float(k)*2.3;vec2 q=u*s;q.y-=t*(1.1+float(k)*.5);q.x+=sin(q.y*1.3+float(k)*2.)*.16;vec2 i=floor(q),f=fract(q)-.5,o=h2(i+float(k)*17.);if(o.x>n)continue;f-=(o-.5)*.45;float r=.07+.13*o.y,d=length(f)/r;if(d<1.){float rim=pow(d,5.);float g=smoothstep(.34,.0,length(f/r-vec2(-.38,.42)));float g2=smoothstep(.3,.0,length(f/r-vec2(.34,-.46)))*.4;c+=vec3(.72,.93,1.)*(rim*.5*(1.-smoothstep(.9,1.,d))+g*.95+g2+.05);}}return c;}
+void main(){
+  vec2 p=gl_FragCoord.xy/K;vec4 o=vec4(0.);float t=T;
+  if(P<0.){   // the calm water at the foot of each part
+    for(int i=0;i<3;i++){vec4 b=B[i];if(b.z<1.||p.x<b.x||p.x>b.x+b.z||p.y<b.y||p.y>b.y+b.w*2.2)continue;
+      vec2 u=(p-vec2(0.,b.y))/U;u.x+=float(i)*7.;float H=b.w/U,A=min(.13,H*.2);
+      float s=H+swell(u.x,t*.7,0.)*A,s2=H+A*.75+swell(u.x+2.3,t*.55,3.)*A*.55;float px=1.6/(K*U);
+      float in1=smoothstep(px,-px,u.y-s),in2=smoothstep(px,-px,u.y-s2)*(1.-in1);
+      float dep=max(0.,s-u.y);vec3 c=mix(vec3(.30,.72,.88),vec3(.04,.36,.62),1.-exp(-dep*2.4));if(L[i]>.5)c=mix(vec3(.50,.83,.94),vec3(.22,.62,.83),1.-exp(-dep*2.));
+      float cau=light(u*1.9,t*.8);c+=vec3(.6,.86,.9)*cau*.34*exp(-dep*.8);
+      float a=mix(.36,.50,1.-exp(-dep*2.2));a+=cau*.14;
+      float line=exp(-abs(u.y-s)/(px*1.6));c=mix(c,vec3(.93,.99,1.),line*.75);a=max(a,line*.62);
+      c+=bubs(u*1.35,t*.5,.10)*in1*smoothstep(.0,.10,dep);
+      float sh=ns(vec2(u.x*5.-t*.6,u.y*26.+t*.8));vec3 c2=mix(vec3(.46,.80,.92),vec3(.90,.98,1.),smoothstep(.55,.9,sh));if(L[i]>.5)c2=mix(vec3(.55,.84,.94),vec3(1.),smoothstep(.5,.85,sh));
+      float e2=exp(-abs(u.y-s2)/(px*1.2))*(1.-in1);
+      vec4 q=vec4(c,1.)*a*in1+vec4(c2,1.)*(.30+.25*sh)*in2+vec4(vec3(.9,.98,1.),1.)*e2*.35;o=q;
+    }
+    gl_FragColor=clamp(o,0.,1.);return;
+  }
+  // the big wave: S=0 the water rises and falls, S=1 a roller runs from right to left
+  vec2 u=p/U,Z=R/U;float s,push,x=u.x/Z.x;
+  if(S<.5){float up=smoothstep(0.,.46,P),dn=smoothstep(.54,1.,P);float l=up*(1.-dn);push=up<1.?1.:-1.;
+    s=-.35+(Z.y+1.0)*l;s+=(x-.5)*sin(P*9.)*.55*min(1.,Z.y*.3);s+=swell(u.x*.9,t*1.6,0.)*.20*min(1.,Z.y*.5)+(fb(vec2(u.x*2.2,t*1.3))-.5)*.32*min(1.,Z.y*.6);}
+  else{float w=.42,y=x+(ns(vec2(u.y*1.3,t*1.2))-.5)*.06-u.y/Z.y*.10*sin(P*3.14);float f=mix(1.05,-2.05,P);   // the front is at f, the back 1.8 behind it
+    float a=smoothstep(f-.02,f+w,y),b=1.-smoothstep(f+1.60,f+2.0,y);s=-.35+(Z.y+1.1)*a*b;push=1.;s+=swell(u.x,t*1.8,0.)*.14*min(1.,Z.y*.5)+(fb(vec2(u.x*2.6+t,t*1.1))-.5)*.34*min(1.,Z.y*.6);}
+  float px=1.6/(K*U),in1=smoothstep(px,-px,u.y-s),dep=max(0.,s-u.y);
+  float mv=1.-smoothstep(.40,.5,P)*(1.-smoothstep(.5,.6,P));
+  vec2 v=u+vec2(S*t*.9,-t*.15*push);vec3 c=body(v,dep*1.1+.05,t*1.3);
+  c+=bubs(v*.8+vec2(0.,0.),t*1.5,.30)*smoothstep(.02,.35,dep);
+  float turb=fb(v*2.1+vec2(t*.5,-t*.9));float churn=exp(-dep*2.3)*1.25+exp(-dep*.75)*.40;   // white water behind the edge, thinner with depth
+  float bub=1.-smoothstep(.05,.52,cell(v*9.));float bub2=1.-smoothstep(.04,.55,cell(v*19.+4.));
+  float foam=clamp(churn*(.45+turb*1.35)-.42,0.,1.);foam*=.35+.75*max(bub,bub2*.85)+smoothstep(.5,1.,foam)*.5;foam=clamp(foam,0.,1.)*mv;
+  float shade=.80+.25*fb(v*5.+t*.4);c=mix(c,vec3(.93,.98,1.)*shade,foam*.92);
+  float lip=exp(-abs(u.y-s)/(px*2.5));c=mix(c,vec3(1.),lip*.7);
+  o=vec4(c,1.)*in1*mix(.93,1.,smoothstep(.25,.42,P)*(1.-smoothstep(.58,.75,P))+smoothstep(.3,.9,dep)*.9);
+  float air=u.y-s;if(air>0.&&air<.9){float sp=0.;for(int k=0;k<2;k++){float z=7.+float(k)*8.;vec2 q=u*z+vec2(S*t*6.,-push*t*3.);vec2 i=floor(q),f=fract(q)-.5,r=h2(i+float(k)*9.);float keep=step(r.x,.34*exp(-air*4.2));f-=(r.yx-.5)*.5;sp+=keep*smoothstep(.17*r.y+.05,.0,length(f*vec2(1.,.8)));}
+    float mist=exp(-air*7.)*fb(u*5.+vec2(t*2.,-t))*.55;float w=clamp(sp*.85+mist,0.,1.)*mv*(1.-in1);o+=vec4(vec3(.90,.97,1.),1.)*w;}
+  gl_FragColor=clamp(o,0.,1.);
+}`;
+    let real = FX && store.get("fx", "on") !== "drawn" ? { calm: pool2("calm"), big: pool2("big") } : null, sharp = 1100;
+    if (real && !(real.calm && real.big)) real = null;
+    const secs = () => performance.now() / 1e3 % 3600 + 20, sleepy = store.get("fx", "on") === "full" ? 1e9 : 75;
+    let slow = 0;
+    if (real) wet2();
+    if (FX && !real) seas2();
+    const setTurn = (i) => {
+      turn = i % 3;
+      IDS.forEach((id, k) => $("#" + id).classList.toggle("on", k === turn));
+      runAll();
+      const a = lanes[IDS[turn]].anim;
+      if (a) a.currentTime = 0;
+    };
+    const passed = (id) => {
+      var _a2;
+      const l = lanes[id], c = (_a2 = l == null ? void 0 : l.anim) == null ? void 0 : _a2.effect.getComputedTiming();
+      if (c && c.currentIteration >= 1) l.passed = true;
+      return !!(l == null ? void 0 : l.passed);
+    };
+    setInterval(() => {
+      const now = performance.now(), gone = Math.min(2, (now - seenAt) / 1e3);
+      seenAt = now;
+      try {
+        if (!playing || pend) return;
+        if (pages) {
+          left -= gone;
+          $("#tick i").style.width = 100 * (1 - Math.max(0, left) / full1) + "%";
+          if (left <= 0) forward2();
+          return;
+        }
+        if (isOne()) {
+          if (passed(IDS[turn])) {
+            lanes[IDS[turn]].passed = false;
+            turn === 2 ? nextRound2() : setTurn(turn + 1);
+          }
+        } else if (IDS.every(passed)) nextRound2();
+      } catch (e) {
+        console.error(e);
+        lines2();
+      }
+    }, 250);
+    $("#next").onclick = forward2;
+    document.querySelectorAll("#jump button").forEach((x) => {
+      x.onclick = () => {
+        const p = pagesNow2().findIndex((q) => q.g === x.dataset.g);
+        if (p >= 0) reports2(p);
+        else note("This report is not loaded yet");
+      };
+    });
+    let size;
+    addEventListener("resize", () => {
+      clearTimeout(size);
+      size = setTimeout(() => {
+        if (pages) {
+          const was = pages[page].t, p = pagesNow2();
+          reports2(Math.max(0, p.findIndex((x) => x.t === was)), true);
+        }
+      }, 250);
+    });
+    lines2();
+    let app = null;
+    const WIDE2 = { frame: true, alwaysOnTop: false, resizable: true, backgroundColor: "#0d0f16" };
+    const mayAsk = () => {
+      const now = Date.now(), was = store.get("asked", "").split(",").filter((t) => now - t < 6e4);
+      if (was.length >= 2) return false;
+      store.set("asked", [...was, now].join(","));
+      return true;
+    };
+    (async () => {
+      var _a2;
+      mcp = await ((_a2 = window.board) == null ? void 0 : _a2.use("mcp"));
+      if (mcp) watch2();
+      else {
+        note("Reading your sheets");
+        for (const id of IDS) {
+          lanes[id].items = [[["Reading the sheet"]]];
+          run2(id);
+        }
+      }
+    })().catch((e) => note(why(e)));
+    (async () => {
+      var _a2, _b, _c;
+      app = await ((_a2 = window.board) == null ? void 0 : _a2.use("desktop"));
+      if (!app) return;
+      if (!app.window) {
+        const b = $("#install"), offer = (s) => {
+          b.hidden = !(s === "available" || s === "installed" && app.install.open);
+          b.textContent = s === "installed" ? "Open on this laptop" : "Install on this laptop";
+          b.onclick = () => app.install[s === "installed" ? "open" : "request"]().then((x) => {
+            if (x === "installed") offer(x);
+          }, (e) => note(e.message));
+        };
+        return offer(await ((_b = app.install) == null ? void 0 : _b.state()));
+      }
+      app.app.dock.setIcon(icon2()).catch(console.error);
+      const now = (_c = (await app.window.getOptions()).applied) != null ? _c : {};
+      if ((now.frame === false || now.alwaysOnTop) && mayAsk() && (await app.window.setOptions(WIDE2)).reloading) return;
+      if (VH() <= 200) await app.window.place({ anchor: "center", width: 1200, height: 720 });
+    })().catch((e) => console.error(e));
+  }
+})();
+</script></body></html>
