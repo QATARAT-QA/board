@@ -84,6 +84,8 @@ header{box-shadow:inset 0 -4px #07609c}#by{box-shadow:inset 0 3px #07609c;paddin
 #body tr.best svg{height:1.75em;width:1.4em;margin:-.3em .45em -.3em 0;vertical-align:-.28em}
 
 
+.tag b{font-weight:700!important}.meter{font-weight:600}
+@media(min-height:201px) and (min-width:561px){.tag b{font-size:21.6px!important}.meter{font-size:20.16px!important}}
 
 html{background:#110e42;overflow:hidden;width:100%;height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{position:absolute;left:0;top:0;width:1120px;height:630px;transform-origin:0 0;cursor:none}
 body.mouse{cursor:auto}footer{display:none}body.mouse footer{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:7}
@@ -567,7 +569,7 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
         [["PET target " + month + " "], [pct(a, t), "em"]],
         [["Achieved "], [full(a), "em"], [" of " + full(t), "s"]],
         [[a >= t ? "Target reached" : "Left "], [a >= t ? "" : full(t - a), "em"]],
-        ...goal ? [[[a >= goal ? "Ahead of today's goal by " : "Behind today's goal by "], [full(Math.abs(a - goal)), "em"]]] : [],
+        ...goal ? [[[a >= goal ? "Ahead of the goal by now " : "Behind the goal by now "], [full(Math.abs(a - goal)), "em"]]] : [],
         ...table("Product group").filter((r) => r.t || r.a > 1e3).map(line),
         ...((D) => {
           const E = table("Executive"), sum = E.reduce((x, r) => x + r.a, 0);
@@ -898,7 +900,7 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
         return s;
       }));
       lanes[id] = { ...lanes[id], items: p.items };
-      paint($("#" + id), stage * 3 + IDS.indexOf(id));
+      paint($("#" + id), stage * 3 + IDS.indexOf(id), true);
       run2(id);
       head2();
     }, setStage2 = function(s) {
@@ -1463,19 +1465,23 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
     const share = (id, a, c, all) => ({ bars: [[all ? 100 * a.day / all : 0, TINT[id][0]], [all ? 100 * c.day / all : 0, TINT[id][1]]], words: [a.name + " " + full(a.day) + " (" + pct(a.day, all, 0) + ")", c.name + " " + full(c.day) + " (" + pct(c.day, all, 0) + ")"] });
     const PART = { date: {}, month: {}, comp: {} };
     const LOOKS = [
-      ["#110e42", "#1f1b63", "#ffffff", "#bee4f1", "#cdd6ff"],
-      ["#ffffff", "#dff1f9", "#110e42", "#07609c", "#3a3866"],
-      ["#07609c", "#054a7a", "#ffffff", "#d4f59a", "#d8eefa"],
-      ["#ffffff", "#e4e8fb", "#110e42", "#1f3591", "#3a3866"],
+      ["#110e42", "#1f1b63", "#ffffff", "#bee4f1", "#e2e7ff"],
+      ["#ffffff", "#dff1f9", "#110e42", "#07609c", "#24215a"],
+      ["#07609c", "#054a7a", "#ffffff", "#d4f59a", "#eef8fd"],
+      ["#ffffff", "#e4e8fb", "#110e42", "#1f3591", "#24215a"],
       ["#bee4f1", "#e3f4fa", "#110e42", "#07609c", "#2c2a5e"],
-      ["#ffffff", "#dff1f9", "#110e42", "#1f3591", "#3a3866"],
+      ["#ffffff", "#dff1f9", "#110e42", "#1f3591", "#24215a"],
       ["#1f3591", "#16276f", "#ffffff", "#d4f59a", "#d3dcff"],
       ["#ffffff", "#bee4f1", "#110e42", "#07609c", "#2c2a5e"]
     ];
-    const paint = (e, i) => {
-      const [bg, box2, ink, hot, dim] = LOOKS[i % LOOKS.length];
+    const MONTH = { 3: ["#07609c", "#054a7a", "#ffffff", "#d4f59a", "#ffffff"], 4: ["#ffffff", "#ffffff", "#0b0838", "#004f86", "#0b0838"], 5: ["#110e42", "#1f1b63", "#ffffff", "#bee4f1", "#ffffff"] };
+    const paint = (e, i, slide) => {
+      const [bg, box2, ink, hot, dim] = slide && MONTH[i] || LOOKS[i % LOOKS.length];
       e.style.background = bg;
       for (const [k, v] of Object.entries({ box: box2, ink, hot, dim })) e.style.setProperty("--" + k, v);
+      e.querySelectorAll(".tag b,.tag strong,h2,hgroup p").forEach((x) => {
+        x.style.color = ink;
+      });
     };
     const SUM = {};
     const four = (name, all, val, o) => {
