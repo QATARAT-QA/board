@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>QATARAT - LOGIN</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Outfit:wght@400;600&display=swap">
 <style>
 /* Three bands of a lit sign. PET: forest green, butter cream, hot pink. Coupon: midnight, electric blue, sunset orange. New CD: deep teal, white, yellow. */
@@ -85,7 +85,7 @@ header{box-shadow:inset 0 -4px #07609c}#by{box-shadow:inset 0 3px #07609c;paddin
 
 
 
-html{background:#110e42;overflow:hidden}body{position:absolute;left:0;top:0;width:1120px;height:630px;transform-origin:0 0;cursor:none}
+html{background:#110e42;overflow:hidden;width:100%;height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{position:absolute;left:0;top:0;width:1120px;height:630px;transform-origin:0 0;cursor:none}
 body.mouse{cursor:auto}footer{display:none}body.mouse footer{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:7}
 /*bar*/body:not(.phone) #by{min-height:40px;display:flex;align-items:center;justify-content:center;padding:3px 16px 0}
 body.mouse:not(.phone) footer{height:37px;padding:0 14px;gap:6px;flex-wrap:nowrap;background:none;border:0;pointer-events:none}body:not(.phone) footer button{pointer-events:auto;min-height:30px;height:30px;padding:0 11px;font-size:13px;border-radius:8px;white-space:nowrap}body:not(.phone) #note{display:none}body:not(.phone) #acc{margin-left:auto}
@@ -146,18 +146,21 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
     while (this.firstChild) this.removeChild(this.firstChild);
     this.append(...a);
   };
+  const RW = () => document.documentElement.clientWidth || window.innerWidth;
+  const RH = () => document.documentElement.clientHeight || window.innerHeight;
+  const tall = () => RH() > RW() || "ontouchstart" in window && screen.height > screen.width;
   let SCALE = 1;
   let SHIFT = 0;
   let WIDE = 1120;
   const VW = () => WIDE;
-  const VH = () => Math.round(window.innerHeight / SCALE);
+  const VH = () => Math.round(RH() / SCALE);
   const NOW = () => new Date(Date.now() + SHIFT);
   const fitTv = () => {
-    const phone = window.innerWidth < 700 && window.innerHeight > window.innerWidth;
+    const phone = RW() < 700 && tall();
     WIDE = phone ? 400 : 1120;
     document.body.classList.toggle("phone", phone);
     document.body.style.width = WIDE + "px";
-    SCALE = window.innerWidth / WIDE;
+    SCALE = RW() / WIDE;
     document.body.classList.toggle("low", !phone && VH() < 560);
     document.body.style.height = VH() + "px";
     document.body.style.transform = "scale(" + SCALE + ")";
@@ -187,7 +190,7 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
     if (!document.hidden) awake();
   });
   let seen = false;
-  const device = window.innerWidth < 700 && "ontouchstart" in window ? "MOBILE" : /TV|Tizen|Web0S|AFT|BRAVIA/i.test(navigator.userAgent) ? "TV" : "ontouchstart" in window ? "TABLET" : "LAPTOP";
+  const device = RW() < 700 && "ontouchstart" in window ? "MOBILE" : /TV|Tizen|Web0S|AFT|BRAVIA/i.test(navigator.userAgent) ? "TV" : "ontouchstart" in window ? "TABLET" : "LAPTOP";
   const LOCK = '<svg viewBox="0 0 24 24" width="74" height="74" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#07609c" stroke-width="2.4"/><rect x="4" y="10" width="16" height="12" rx="2.500" fill="#110e42"/><circle cx="12" cy="15.200" r="1.800" fill="#bee4f1"/><path d="M12 16v3" stroke="#bee4f1" stroke-width="1.800"/></svg>';
   let recheck = () => {
   };
@@ -760,7 +763,7 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
       paint($("#rep"), p.no - 1);
       $("#rep h2").textContent = p.t;
       $("#rep h2").insertAdjacentHTML("afterbegin", iconOf(p));
-      $("#rep hgroup p").textContent = [p.sub, p.part, p.strip ? "" : "page " + p.no + " of " + p.of].filter(Boolean).join("  |  ");
+      $("#rep hgroup p").textContent = [subOf(p), p.part, p.strip ? "" : "page " + p.no + " of " + p.of].filter(Boolean).join("  |  ");
       const box2 = $("#body");
       box2.replaceChildren();
       if (p.cards || p.strip) {
@@ -1268,13 +1271,13 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
     };
     const dated = (id, t) => () => {
       const { o, unit, list } = SUM[id];
-      return kpi(id, t + " current date report", o.d + " " + nice(o.m) + " " + o.y, list.map((x) => [x.name, full(x.day), x === list[0] ? unit : ""]));
+      return kpi(id, t + " transaction date report", o.d + " " + nice(o.m) + " " + o.y, list.map((x) => [x.name, full(x.day), x === list[0] ? unit : ""]));
     };
     const versus = (id, t) => () => {
       const { o, list } = SUM[id], c = nice(o.m), p = nice(before(o).m);
       return tab(id, t + " - " + nice(o.m).toUpperCase() + " VS " + nice(before(o).m).toUpperCase(), "same date, " + c + " and " + p, ["Report", o.d + " " + c, o.d + " " + p, "Change", "1-" + o.d + " " + c, "1-" + o.d + " " + p, "Change so far"], list.map((x) => [x.name, full(x.day), full(x.dayBefore), turnOf(x.day, x.dayBefore), full(x.sofar), full(x.sofarBefore), turnOf(x.sofar, x.sofarBefore)]), { v: 4, s: (r) => "against " + r[5] + " " + r[6] });
     };
-    const together = () => tab("all", "PET, Coupon and New CD together", "New CD is the day before", ["Report", "Date", "That day", "Same date last month", "Change", "Month so far", "Last month so far", "Change so far"], [["pet", "PET sales QAR"], ["cou", "Coupon sales QAR"], ["new", "New customers"]].filter(([id]) => SUM[id]).map(([id, n]) => {
+    const together = () => tab("all", "PET, Coupon and New CD together", "transaction date " + datesOf(IDS), ["Report", "Date", "That day", "Same date last month", "Change", "Month so far", "Last month so far", "Change so far"], [["pet", "PET sales QAR"], ["cou", "Coupon sales QAR"], ["new", "New customers"]].filter(([id]) => SUM[id]).map(([id, n]) => {
       const { o, list: [x] } = SUM[id];
       return [n, o.d + " " + nice(o.m), full(x.day), full(x.dayBefore), turnOf(x.day, x.dayBefore), full(x.sofar), full(x.sofarBefore), turnOf(x.sofar, x.sofarBefore)];
     }), { v: 5 });
@@ -1332,8 +1335,8 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
         return tab("pet", "PET by customer type", raw.pm, ["Type", "Sales of the day", "Customers", "Month sales", "% of month"], T.rows.map(f).filter((r) => num(r[3])), { v: 3, p: 4, sum: T.sum && f(T.sum), s: (r) => r[4] + " of month" });
       },
       () => {
-        const T = tableOf2(raw.day, "compared with", "date", 0, /^Change %/), rows = T.rows.map((r) => [clean(r[0]).replace(/^OVERALL: ./, (x) => x.slice(-1).toUpperCase()), T.get(r, "date"), full(n0(T, r, "sales")), full(n0(T, r, "qty")), T.get(r, "change") || "-"]).filter((r) => r[2] !== "0");
-        return tab("pet", "PET today and before", raw.date, ["Compared with", "Date", "Sales", "Qty", "Change"], rows, { v: 2, s: (r) => r[1] + (r[4] === "-" ? "" : ", " + r[4]) });
+        const T = tableOf2(raw.day, "compared with", "date", 0, /^Change %/), rows = T.rows.map((r) => [clean(r[0]).replace(/^TODAY$/i, "TRANSACTION DATE").replace(/^OVERALL: ./, (x) => x.slice(-1).toUpperCase()), T.get(r, "date"), full(n0(T, r, "sales")), full(n0(T, r, "qty")), T.get(r, "change") || "-"]).filter((r) => r[2] !== "0");
+        return tab("pet", "PET " + (SUM.pet ? fullDate(SUM.pet.o) : "last day") + " and before", raw.date, ["Compared with", "Date", "Sales", "Qty", "Change"], rows, { v: 2, s: (r) => r[1] + (r[4] === "-" ? "" : ", " + r[4]) });
       },
       () => {
         var _a2;
@@ -1484,9 +1487,27 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
     const couRows = {};
     const STAGE = ["date", "month", "comp"];
     let stage = 0;
+    const subOf = (p) => {
+      var _a2;
+      const d = datesOf(SUM[p.g] ? [p.g] : IDS), t = String((_a2 = p.sub) != null ? _a2 : "").replace(/^transaction date.*/i, "").replace(/,? ?(data )?up to .*$/i, "").replace(/^(\w+, )?\d{1,2} [A-Za-z]+ \d{4}$/, "");
+      return d === "DAILY" || p.strip ? p.sub : "Transaction date: " + d + (t ? "  |  " + t : "");
+    };
+    const fullDate = (o) => o.d + " " + TABS[o.m] + " " + o.y;
+    const datesOf = (ids) => {
+      const u = [...new Map(ids.map((i) => {
+        var _a2;
+        return (_a2 = SUM[i]) == null ? void 0 : _a2.o;
+      }).filter(Boolean).map((o) => [o.k, o])).values()].sort((a, b) => a.k - b.k);
+      if (!u.length) return "DAILY";
+      const z = u[u.length - 1];
+      return u.every((o) => o.m === z.m && o.y === z.y) ? u.map((o) => o.d).join(" & ") + " " + TABS[z.m] + " " + z.y : u.map(fullDate).join(" & ");
+    };
     const titleOf = (s) => {
-      const m = NOW().getMonth(), M = TABS[m], P = TABS[(m + 11) % 12];
-      return "QATARAT - " + ["TODAY", M + " MONTH", M + " VS " + P][s];
+      const l = IDS.map((i) => {
+        var _a2;
+        return (_a2 = SUM[i]) == null ? void 0 : _a2.o;
+      }).filter(Boolean).sort((a, b) => b.k - a.k)[0], m = l ? l.m : NOW().getMonth(), M = TABS[m], P = TABS[(m + 11) % 12];
+      return "QATARAT - " + ["SALES REPORT", M + " MONTH", M + " VS " + P][s];
     };
     let turn = 0, pages = null, page = 0, left = 0, full1 = 0, seenAt = performance.now();
     const SECS = { slow: 13, normal: 9, fast: 6 }, isOne = () => document.body.classList.contains("one") && VH() <= 200;
@@ -1495,9 +1516,9 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
       for (let x = 0; x <= 200; x += 2) p.push([x, 10 + 5 * Math.sin(x * Math.PI / 25) + 2 * Math.sin(x * Math.PI / 12.5)]);
       return p;
     })();
-    const water = (side, color, tall = 140) => {
+    const water = (side, color, tall2 = 140) => {
       const up = crest.map(([x, y]) => [x, y]), down = crest.map(([x, y]) => [x, 140 - y]).reverse(), pts = [...up, ...down].map(([x, y]) => (side ? [y, x] : [x, y]).map((n) => n.toFixed(1)).join(" "));
-      return `<svg viewBox="${side ? "0 0 140 200" : "0 0 200 " + tall}" preserveAspectRatio="none" aria-hidden="true"><path fill="${color}" d="M${pts.join("L")}Z"/></svg>`;
+      return `<svg viewBox="${side ? "0 0 140 200" : "0 0 200 " + tall2}" preserveAspectRatio="none" aria-hidden="true"><path fill="${color}" d="M${pts.join("L")}Z"/></svg>`;
     };
     const FX = store.get("fx", "on") !== "off" && !!document.body.animate;
     let pend = null, wave = 0;
