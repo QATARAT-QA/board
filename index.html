@@ -86,6 +86,7 @@ header{box-shadow:inset 0 -4px #07609c}#by{box-shadow:inset 0 3px #07609c;paddin
 
 .tag b{font-weight:700!important}.meter{font-weight:600}
 @media(min-height:201px) and (min-width:561px){.tag b{font-size:21.6px!important}.meter{font-size:20.16px!important}}
+.run small{font-size:.56em;letter-spacing:0;color:var(--ink);opacity:.92}#body td small{font-weight:600;font-size:.74em;color:inherit;margin-left:.45em}#body table.cs th:first-child,#body table.cs td:first-child{width:37%}
 
 html{background:#110e42;overflow:hidden;width:100%;height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{position:absolute;left:0;top:0;width:1120px;height:630px;transform-origin:0 0;cursor:none}
 body.mouse{cursor:auto}footer{display:none}body.mouse footer{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:7}
@@ -113,6 +114,12 @@ body.phone .top .ico{position:absolute;right:16px;top:12px;width:52px;height:52p
 body.phone #body .top3 .pc{min-width:3.6em}
 body.phone #body .top3 .pc i{display:none}
 body.phone #body .top3 th:first-child,body.phone #body .top3 td:first-child{width:56%}
+body.phone #body table.cs th:first-child,body.phone #body table.cs td:first-child{width:50%}
+body.phone #body table.cs td small{display:block;margin:1px 0 0;line-height:1.1;font-size:.72em}
+body.phone #body table.cs td:first-child{line-height:1.1}
+body.phone #body table.cs .best td:first-child{font-size:.84em;letter-spacing:-.02em}
+body.phone #body table.cs .best td:first-child svg{float:left;margin:0 5px 0 0}
+body.phone #body table.cs .best td small{font-size:.82em}
 
 body.phone{--h:27px}body.phone header{padding:8px 16px;gap:4px 10px}body.phone .top{gap:5px;padding:6px 16px}body.phone .tag b{font-size:15px;line-height:1.2}body.phone .tag strong{font-size:44px;line-height:1.05}body.phone #upd{display:block}body.phone #note{display:none}body.phone #by{font-size:12px;padding:4px 8px}
 body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer button{flex:auto;min-height:44px;padding:0 4px;font-size:12.5px;line-height:1.15}
@@ -583,6 +590,7 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
       ], [[t ? 100 * a / t : 0, "#ffefc2"]], t && goal ? 100 * goal / t : 0, [`${full(a)} of ${full(t)} QAR`, goal ? `Goal by now ${full(goal)}` : ""]);
     }, coupon2 = function(rows, m) {
       var _a2, _b, _c, _d, _e;
+      couSheet = rows;
       const under = (w) => {
         var _a3, _b2;
         for (let i = 0; i < 20; i++) {
@@ -613,7 +621,10 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
         [["Executives", "s"]],
         ...table("EXECUTIVE", "STATUS").sort(down).map((r) => part(r.name, r.v)),
         [["Top routes", "s"]],
-        ...table("ROUTE", "DRIVER NOW").sort(down).slice(0, 5).map((r) => part(r.name + " " + r.who, r.v))
+        ...table("ROUTE", "DRIVER NOW").sort(down).slice(0, 5).map((r) => {
+          const w = csOf(r.name), p = part(r.name + " " + r.who, r.v);
+          return w ? [p[0], [w + "  ", "small"], ...p.slice(1)] : p;
+        })
       ], total ? [[100 * cash / total, "#2e8bff"], [100 * credit / total, "#ff7b3a"]] : [], 0, [`Cash ${full(cash)} (${pct(cash, total, 0)})`, `Credit ${full(credit)} (${pct(credit, total, 0)})`]);
     }, newcd2 = function() {
       var _a2, _b;
@@ -693,6 +704,14 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
           petParts2();
         }],
         ["", NEWCD, "DATA ENTRY NEW CD!X6300:AC12766", newParts2],
+        ["", COUPON, "MASTER LINK!A1:C420", (r) => {
+          CSR.base = r;
+          csNews();
+        }],
+        ["", COUPON, "CUSTOMER SUPPORT!K5:N60", (r) => {
+          CSR.moves = r;
+          csNews();
+        }],
         ...m ? [["", COUPON, TABS[m - 1] + "!A1:Q375", (r) => {
           couRows.old = couponDays2(r, m - 1, NOW().getFullYear());
           couponParts2();
@@ -779,7 +798,7 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
         }
         return box2.append(c);
       }
-      const t = el("table", void 0, (p.cols.length < 2 ? "only" : p.p < 0 && p.cols[p.cols.length - 1] !== "Change so far" ? "wide" : "") + (p.best ? " top3" : "")), far = p.cols[p.cols.length - 1] === "Change so far", keep = (i) => i === 0 || i === p.v || i === p.p || far && i === p.cols.length - 1, hr = el("tr");
+      const t = el("table", void 0, (p.cols.length < 2 ? "only" : p.p < 0 && p.cols[p.cols.length - 1] !== "Change so far" ? "wide" : "") + (p.best ? " top3" : "") + (p.t === "Coupon by route" ? " cs" : "")), far = p.cols[p.cols.length - 1] === "Change so far", keep = (i) => i === 0 || i === p.v || i === p.p || far && i === p.cols.length - 1, hr = el("tr");
       p.cols.forEach((c, i) => hr.append(el("th", c, keep(i) ? "" : "x")));
       t.append(hr);
       const line = (r, cls) => {
@@ -792,6 +811,10 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
             td.append(b);
           }
           td.append(c != null ? c : "");
+          if (!i && p.t === "Coupon by route") {
+            const w = csOf(String(c).split(" ")[0]);
+            if (w) td.append(el("small", " " + w));
+          }
           tr.append(td);
         });
         t.append(tr);
@@ -1228,6 +1251,27 @@ body.phone footer{flex-wrap:nowrap;gap:6px;padding:8px 12px}body.phone footer bu
     let speed = SPEEDS[store.get("speed")] ? store.get("speed") : "normal", playing = true;
     const runAll = () => Object.keys(lanes).forEach((id) => run2(id));
     let petRows = null;
+    const CSR = { base: [], moves: [] };
+    let couSheet = null;
+    const csOf = (route) => {
+      var _a2, _b;
+      const o = (_b = (_a2 = SUM.cou) == null ? void 0 : _a2.o) != null ? _b : { m: NOW().getMonth(), y: NOW().getFullYear(), d: NOW().getDate() }, key = TABS[o.m] + " " + o.y;
+      let who = "", at = -1;
+      for (const r of CSR.base) if (cell(r[0]).toUpperCase() === key && cell(r[1]) === route) who = cell(r[2]);
+      for (const r of CSR.moves) {
+        const x = cell(r[2]).match(/^(\d{1,2})[\/.-](\d{1,2}|[A-Za-z]{3})[\/.-](\d{4})$/);
+        if (!x || cell(r[0]) !== route || !cell(r[1])) continue;
+        const m = isNaN(x[2]) ? TABS.indexOf(x[2].toUpperCase()) : x[2] - 1;
+        if (m === o.m && +x[3] === o.y && +x[1] <= o.d && +x[1] >= at) {
+          at = +x[1];
+          who = cell(r[1]);
+        }
+      }
+      return who.toLowerCase();
+    };
+    const csNews = () => {
+      if (couSheet) coupon2(couSheet, monthNow);
+    };
     let cdDay = null, cdDash = null;
     const raw = {};
     let mcp = null, stops = [], monthNow = -1;
